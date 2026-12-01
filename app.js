@@ -12,7 +12,15 @@ import { t, applyStaticI18n } from './i18n.js';
 applyStaticI18n();
 
 /* ---------- toast ---------- */
+// Handle for the pending auto-hide timer; cleared on each new toast so
+// rapid successive messages don't flicker the element away early.
 let toastTimer = null;
+/**
+ * Show a transient toast message; auto-hides after 2200ms.
+ * @param {string} msg - text to display (rendered via textContent, so it is XSS-safe)
+ * Side effect: creates a single .toast element in <body> on first use and
+ * toggles its .show class; resets toastTimer.
+ */
 function toast(msg){
   let el = document.querySelector('.toast');
   if(!el){
@@ -38,8 +46,9 @@ if (langSelect) {
   const langFull = langBtn.querySelector('.lang-full');
   const langCode = langBtn.querySelector('.lang-code');
   const curFile = location.pathname.split('/').pop() || 'index.html';
-  // matchLang syncs the button face (full name + short code) to whichever
-  // language file this page actually is.
+  // markLang syncs the button face (full name + short code) and aria state
+  // to whichever language file this page actually is.
+  /** Sync menu aria-selection and button label to the current language file. */
   const markLang = () => {
     langItems.forEach(li => {
       const on = li.dataset.value === curFile;
@@ -47,6 +56,7 @@ if (langSelect) {
       if (on) { langFull.textContent = li.dataset.full; langCode.textContent = li.dataset.code; }
     });
   };
+  /** Hide the dropdown menu and reset the trigger's aria-expanded state. */
   const closeLang = () => { langMenu.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); };
   markLang();
   langBtn.addEventListener('click', e => {
@@ -61,6 +71,13 @@ if (langSelect) {
 }
 
 /* ---------- Share ---------- */
+/**
+ * Share the current page via the native share sheet, falling back to copying
+ * the URL to the clipboard (with a "copied" toast).
+ * @returns {Promise<void>}
+ * Side effect: writes to clipboard on fallback. User-cancelled share sheets
+ * and clipboard denials throw AbortError/SecurityError — silently ignored.
+ */
 async function sharePage(){
   const data = { title: document.title, url: location.href };
   try {
@@ -83,6 +100,7 @@ const contactForm = document.getElementById('contactForm');
 const contactStatus = document.getElementById('contactStatus');
 const cfSend = document.getElementById('cfSend');
 
+/** Hide the contact dialog if it exists and is open. */
 function closeContact(){ if (contactSheet) contactSheet.hidden = true; }
 contactBtns.forEach(btn => btn.addEventListener('click', () => {
   if (!contactSheet) return;
@@ -94,10 +112,13 @@ contactBtns.forEach(btn => btn.addEventListener('click', () => {
 document.querySelectorAll('[data-close-contact]').forEach(el => el.addEventListener('click', closeContact));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && contactSheet && !contactSheet.hidden) closeContact(); });
 
+// Contact form submit: validate fields, POST urlencoded to the alwaysdata
+// endpoint (with honeypot), show inline status, auto-close on success.
 if (contactForm) contactForm.addEventListener('submit', async ev => {
   ev.preventDefault();
   if (cfSend.disabled) return;
-  const status = (msg, ok) => { // ok=false renders red .err, true green .ok
+  /** Render a status line under the form; ok=false → .err (red), ok=true → .ok (green). */
+  const status = (msg, ok) => {
     contactStatus.hidden = false;
     contactStatus.textContent = msg;
     contactStatus.className = 'cStatus ' + (ok ? 'ok' : 'err');
