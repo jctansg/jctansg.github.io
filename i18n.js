@@ -41,6 +41,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'A minimal live QR scanner with history and bookmarks — everything stored locally in your browser.',
     'card.lens.tag': 'Scanner',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Generate printable SGQR posters and PayNow QR codes with an optional fixed amount — extra wallets supported, all in your browser.',
+    'card.sgqr.tag': 'QR Maker',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Merge multiple PDFs into one, reorder and rotate pages, and drop the ones you don\'t need.',
@@ -158,6 +161,16 @@ const STR = {
     'contact.errEmail': 'Please enter a valid email address.',
     'contact.errMessage': 'Message is too short — please write at least 10 characters.',
     'nav.ghAria': 'GitHub profile',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Upload a drawing for a scored critique of proportions, perspective, line quality, shading and composition — or compare up to six drawings and see which reads strongest. Bring your own OpenAI-compatible AI endpoint.',
+    'card.sketchcheck.tag': 'AI Coach',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Upload a full-body photo for an honest AI read on colour harmony, fit, occasion match and what to change — then compare two outfits side by side and keep the winners. Bring your own OpenAI-compatible AI endpoint.',
+    'card.stylecheck.tag': 'AI Style',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Paste a draft and get inline spelling, grammar, clarity, tone and word-choice fixes with explanations. Bring your own OpenAI-compatible AI endpoint.',
+    'card.proofread.tag': 'AI Writing',
+
   },
 
   zh: {
@@ -182,6 +195,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': '极简的实时二维码扫描器，带历史记录和书签——所有数据都保存在浏览器本地。',
     'card.lens.tag': '扫描',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': '生成可打印的 SGQR 海报和 PayNow 二维码，可设定固定金额——支持添加其他钱包，全部在浏览器中完成。',
+    'card.sgqr.tag': '二维码生成',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': '将多个 PDF 合并为一个，重新排序和旋转页面，删除不需要的页面。',
@@ -299,6 +315,16 @@ const STR = {
     'nav.share': '分享',
     'nav.copied': '链接已复制到剪贴板',
     'nav.ghAria': 'GitHub 主页',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': '上传画作，获得对比例、透视、线条、明暗和构图的评分点评，附图上标注——或把最多六幅画并排比较，看看哪幅最出色。使用你自己的 OpenAI 兼容 AI 端点。',
+    'card.sketchcheck.tag': 'AI 教练',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': '上传一张全身照，AI 会客观分析色彩搭配、合身度、场合匹配度以及需要改进之处——还能并排比较两套穿搭，留下更胜一筹的那套。支持自带 OpenAI 兼容 AI 端点。',
+    'card.stylecheck.tag': 'AI 穿搭',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': '粘贴草稿，获得逐处标注的拼写、语法、清晰度、语气和用词修改建议及解释。使用你自己的 OpenAI 兼容 AI 端点。',
+    'card.proofread.tag': 'AI 写作',
+
   },
 
   hi: {
@@ -323,6 +349,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'इतिहास और बुकमार्क वाला न्यूनतम लाइव QR स्कैनर — सब कुछ आपके ब्राउज़र में लोकल स्टोर होता है।',
     'card.lens.tag': 'स्कैनर',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'वैकल्पिक निश्चित राशि के साथ प्रिंट करने योग्य SGQR पोस्टर और PayNow QR कोड बनाएं — अतिरिक्त वॉलेट समर्थित, सब कुछ आपके ब्राउज़र में।',
+    'card.sgqr.tag': 'QR मेकर',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'कई PDF को एक में मर्ज करें, पेजों को फिर से क्रमबद्ध और घुमाएँ, और जो न चाहिए उन्हें हटा दें।',
@@ -440,6 +469,16 @@ const STR = {
     'nav.share': 'साझा करें',
     'nav.copied': 'लिंक क्लिपबोर्ड पर कॉपी हो गया',
     'nav.ghAria': 'GitHub प्रोफ़ाइल',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'ड्रॉइंग अपलोड करें और अनुपात, परिप्रेक्ष्य, लाइन गुणवत्ता, छायांकन व संरचना का स्कोर किया गया क्रिटिक पाएँ — या अधिकतम छह ड्रॉइंग की तुलना करें। अपना OpenAI-संगत AI एंडपॉइंट लाएँ।',
+    'card.sketchcheck.tag': 'AI कोच',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'फुल-बॉडी फोटो अपलोड करें और रंग-सामंजस्य, फिट, मौके और क्या बदलना है — इस पर AI की ईमानदार राय पाएं। फिर दो आउटफिट की तुलना करें और सबसे अच्छा रखें। अपनी OpenAI-संगत AI endpoint लाएं।',
+    'card.stylecheck.tag': 'AI स्टाइल',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'ड्राफ़्ट पेस्ट करें और वर्तनी, व्याकरण, स्पष्टता, लहजा तथा शब्द-चयन के सुधार समाधान के साथ पाएँ। अपना OpenAI-संगत AI एंडपॉइंट लाएँ।',
+    'card.proofread.tag': 'AI लेखन',
+
   },
 
   es: {
@@ -464,6 +503,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'Un escáner QR en vivo minimalista con historial y marcadores — todo se guarda localmente en tu navegador.',
     'card.lens.tag': 'Escáner',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Genera pósters SGQR imprimibles y códigos QR de PayNow con importe opcional — admite monederos extra, todo en tu navegador.',
+    'card.sgqr.tag': 'Creador QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Fusiona varios PDF en uno, reordena y gira páginas, y elimina las que no necesites.',
@@ -581,6 +623,16 @@ const STR = {
     'nav.share': 'Compartir',
     'nav.copied': 'Enlace copiado al portapapeles',
     'nav.ghAria': 'Perfil de GitHub',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Sube un dibujo para recibir una crítica puntuadas de proporciones, perspectiva, calidad de línea, sombreado y composición — o compara hasta seis dibujos y descubre cuál se lee más fuerte. Trae tu propio endpoint de IA compatible con OpenAI.',
+    'card.sketchcheck.tag': 'Coach IA',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Sube una foto de cuerpo entero y recibe una lectura honesta de la armonía de color, el ajuste, la ocasión y qué cambiar — luego compara dos conjuntos y quédate con el ganador. Trae tu propio endpoint de IA compatible con OpenAI.',
+    'card.stylecheck.tag': 'Estilo IA',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Pega un borrador y obtén correcciones en línea de ortografía, gramática, claridad, tono y elección de palabras con explicaciones. Usa tu propio endpoint de IA compatible con OpenAI.',
+    'card.proofread.tag': 'Escritura IA',
+
   },
 
   fr: {
@@ -605,6 +657,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'Un scanner QR en direct minimaliste avec historique et favoris — tout est stocké localement dans votre navigateur.',
     'card.lens.tag': 'Scanner',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Générez des affiches SGQR imprimables et des QR codes PayNow avec montant optionnel — portefeuilles supplémentaires pris en charge, tout dans votre navigateur.',
+    'card.sgqr.tag': 'Créateur QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Fusionnez plusieurs PDF en un seul, réordonnez et faites pivoter les pages, et supprimez celles dont vous n\'avez pas besoin.',
@@ -722,6 +777,16 @@ const STR = {
     'nav.share': 'Partager',
     'nav.copied': 'Lien copié dans le presse-papiers',
     'nav.ghAria': 'Profil GitHub',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Téléversez un dessin pour obtenir une critique notée des proportions, de la perspective, de la qualité du trait, du clair-obscur et de la composition — ou comparez jusqu’à six dessins pour voir lequel se détache. Apportez votre propre endpoint IA compatible OpenAI.',
+    'card.sketchcheck.tag': 'Coach IA',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Téléversez une photo en pied entier pour une analyse honnête de l\'harmonie des couleurs, de la coupe, de l\'occasion et des améliorations — puis comparez deux tenues et gardez la meilleure. Compatible avec votre propre endpoint IA OpenAI.',
+    'card.stylecheck.tag': 'Style IA',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Collez un brouillon et obtenez des corrections en ligne d’orthographe, grammaire, clarté, ton et choix de mots avec explications. Utilisez votre propre endpoint IA compatible OpenAI.',
+    'card.proofread.tag': 'Écriture IA',
+
   },
 
   id: {
@@ -746,6 +811,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'Pemindai QR langsung yang minimal dengan riwayat dan bookmark — semua tersimpan lokal di browser Anda.',
     'card.lens.tag': 'Pemindai',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Buat poster SGQR yang bisa dicetak dan kode QR PayNow dengan nominal opsional — dompet tambahan didukung, semua di browser Anda.',
+    'card.sgqr.tag': 'Pembuat QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Gabungkan beberapa PDF menjadi satu, atur ulang dan putar halaman, serta buang yang tidak diperlukan.',
@@ -863,6 +931,16 @@ const STR = {
     'nav.share': 'Bagikan',
     'nav.copied': 'Tautan disalin ke papan klip',
     'nav.ghAria': 'Profil GitHub',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Unggah gambar untuk mendapatkan kritik berperingkat atas proporsi, perspektif, kualitas garis, arsiran, dan komposisi — atau bandingkan hingga enam gambar dan lihat mana yang paling kuat. Bawa endpoint AI kompatibel OpenAI Anda sendiri.',
+    'card.sketchcheck.tag': 'Pelatih AI',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Unggah foto setengah badan? Tidak — foto seluruh tubuh untuk analisis jujur soal harmoni warna, kecocokan, acara, dan yang perlu diubah — lalu bandingkan dua pakaian dan simpan yang terbaik. Gunakan endpoint AI kompatibel OpenAI Anda sendiri.',
+    'card.stylecheck.tag': 'Gaya AI',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Tempel draf dan dapatkan perbaikan ejaan, tata bahasa, kejelasan, nada, serta pilihan kata langsung di teks beserta penjelasannya. Gunakan endpoint AI yang kompatibel dengan OpenAI milikmu.',
+    'card.proofread.tag': 'Menulis AI',
+
   },
 
   pt: {
@@ -887,6 +965,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'Um scanner de QR ao vivo minimalista com histórico e favoritos — tudo armazenado localmente no seu navegador.',
     'card.lens.tag': 'Scanner',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Gere pôsteres SGQR imprimíveis e códigos QR PayNow com valor opcional — carteiras extras suportadas, tudo no seu navegador.',
+    'card.sgqr.tag': 'Criador QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Mescle vários PDFs em um, reordene e gire páginas e remova as que você não precisa.',
@@ -1004,6 +1085,16 @@ const STR = {
     'contact.errName': 'Introduza o seu nome.',
     'contact.errEmail': 'Introduza um endereço de email válido.',
     'contact.errMessage': 'A mensagem é muito curta — escreva pelo menos 10 caracteres.',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Envie um desenho para receber uma crítica pontuada de proporções, perspetiva, qualidade de linha, sombreado e composição — ou compare até seis desenhos e veja qual se destaca. Traga seu próprio endpoint de IA compatível com OpenAI.',
+    'card.sketchcheck.tag': 'Treinador IA',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Envie uma foto de corpo inteiro e receba uma análise honesta de harmonia de cores, caimento, ocasião e o que mudar — depois compare dois looks e fique com o vencedor. Use seu próprio endpoint de IA compatível com OpenAI.',
+    'card.stylecheck.tag': 'Estilo IA',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Cole um rascunho e receba correções inline de ortografia, gramática, clareza, tom e escolha de palavras com explicações. Use seu próprio endpoint de IA compatível com OpenAI.',
+    'card.proofread.tag': 'Escrita IA',
+
   },
 
   ru: {
@@ -1028,6 +1119,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'Минималистичный сканер QR-кодов в реальном времени с историей и закладками — всё хранится локально в вашем браузере.',
     'card.lens.tag': 'Сканер',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Создавайте печатные постеры SGQR и QR-коды PayNow с необязательной суммой — поддержка дополнительных кошельков, всё в браузере.',
+    'card.sgqr.tag': 'Генератор QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Объединяйте несколько PDF в один, меняйте порядок и поворачивайте страницы, удаляйте ненужные.',
@@ -1145,6 +1239,16 @@ const STR = {
     'contact.errName': 'Введите ваше имя.',
     'contact.errEmail': 'Введите действительный адрес электронной почты.',
     'contact.errMessage': 'Сообщение слишком короткое — напишите не менее 10 символов.',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Загрузите рисунок, чтобы получить оценку пропорций, перспективы, качества линий, штриховки и композиции, или сравните до шести рисунков и посмотрите, какой из них выглядит наиболее выразительно. Используйте собственную конечную точку ИИ, совместимую с OpenAI.',
+    'card.sketchcheck.tag': 'AI-тренер',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Загрузите фото в полный рост и получите честную оценку цветовой гармонии, посадки, повода и что исправить — затем сравните два образа и оставьте лучший. Подключите свой OpenAI-совместимый ИИ-эндпоинт.',
+    'card.stylecheck.tag': 'AI-стиль',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Вставьте черновик и получите встроенные исправления орфографии, грамматики, ясности, тона и выбора слов с пояснениями. Используйте свой OpenAI-совместимый ИИ-эндпоинт.',
+    'card.proofread.tag': 'AI-письмо',
+
   },
 
   ar: {
@@ -1169,6 +1273,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'ماسح QR مباشر بسيط مع السجل والإشارات المرجعية — كل شيء يُخزّن محليًا في متصفحك.',
     'card.lens.tag': 'ماسح',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'أنشئ ملصقات SGQR قابلة للطباعة ورموز QR لـ PayNow بمبلغ اختياري — مع دعم محافظ إضافية، كل ذلك في متصفحك.',
+    'card.sgqr.tag': 'منشئ QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'ادمج عدة ملفات PDF في واحد، وأعد ترتيب الصفحات وأدرها، واحذف ما لا تحتاجه.',
@@ -1286,6 +1393,16 @@ const STR = {
     'contact.errName': 'يرجى إدخال اسمك.',
     'contact.errEmail': 'يرجى إدخال عنوان بريد إلكتروني صالح.',
     'contact.errMessage': 'الرسالة قصيرة جدًا — يرجى كتابة 10 أحرف على الأقل.',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'ارفع رسمًا واحصل على نقد مُقيَّم للنسب والمنظور وجودة الخط والتظليل والتركيب — أو قارن حتى ستة رسوم وشاهد أيها الأقوى. أحضر نقطة النهاية الخاصة بك المتوافقة مع OpenAI.',
+    'card.sketchcheck.tag': 'مدرّب AI',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'ارفع صورة لكامل الجسم واحصل على تقييم صادق للتناسق اللوني والقصّة والمناسبة وما يجب تغييره — ثم قارن بين إطلالتين واحتفظ بالأفضل. استخدم نقطة نهاية ذكاء اصطناعي متوافقة مع OpenAI خاصة بك.',
+    'card.stylecheck.tag': 'أناقة AI',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'الصق مسودة واحصل على تصحيحات مضمّنة للإملاء والنحو والوضوح والنبرة واختيار الكلمات مع الشروحات. استخدم نقطة نهاية ذكاء اصطناعي متوافقة مع OpenAI خاصة بك.',
+    'card.proofread.tag': 'كتابة AI',
+
   },
 
   ja: {
@@ -1310,6 +1427,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': '履歴とブックマーク付きのミニマルなライブQRスキャナー — すべてブラウザにローカル保存。',
     'card.lens.tag': 'スキャナー',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': '印刷可能な SGQR ポスターと PayNow QR コードを、任意の固定金額で生成 — 追加ウォレットにも対応、すべてブラウザ内で。',
+    'card.sgqr.tag': 'QRメーカー',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': '複数のPDFを1つに結合し、ページの並べ替え・回転・不要ページの削除ができます。',
@@ -1427,6 +1547,16 @@ const STR = {
     'contact.errName': 'お名前を入力してください。',
     'contact.errEmail': '有効なメールアドレスを入力してください。',
     'contact.errMessage': 'メッセージが短すぎます — 10文字以上入力してください。',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': '絵をアップロードすると、比率・パース・線・陰影・構図を採点した具体的な批評が得られます — 最大6枚を並べて、どれが一番強いか比較もできます。OpenAI 互換の AI エンドポイントを持参してください。',
+    'card.sketchcheck.tag': 'AIコーチ',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': '全身写真をアップすると、色の調和・シルエット・TPO・改善点を正直にチェック。2つのコーデを比較して勝者を決め、スタイルプロフィールも学習します。OpenAI互換のAIエンドポイントをそのまま利用可能。',
+    'card.stylecheck.tag': 'AIスタイル',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': '下書きを貼り付けると、スペル・文法・明瞭さ・トーン・言葉選びの修正案と説明をインラインで提示します。自分の OpenAI 互換 AI エンドポイントを使用できます。',
+    'card.proofread.tag': 'AIライティング',
+
   },
 
   ko: {
@@ -1451,6 +1581,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': '기록과 북마크가 있는 미니멀 라이브 QR 스캐너 — 모든 데이터가 브라우저에 로컬 저장됩니다.',
     'card.lens.tag': '스캐너',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': '인쇄 가능한 SGQR 포스터와 PayNow QR 코드를 선택적 고정 금액으로 생성하세요 — 추가 지갑 지원, 모두 브라우저에서.',
+    'card.sgqr.tag': 'QR 생성기',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': '여러 PDF를 하나로 병합하고, 페이지 순서 변경·회전, 불필요한 페이지 제거.',
@@ -1568,6 +1701,16 @@ const STR = {
     'contact.errName': '이름을 입력해 주세요.',
     'contact.errEmail': '유효한 이메일 주소를 입력해 주세요.',
     'contact.errMessage': '메시지가 너무 짧습니다 — 10자 이상 작성해 주세요.',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': '그림을 업로드하면 비율, 원근, 선의 질, 명암, 구성을 채점한 구체적인 비평을 받거나 최대 6장의 그림을 나란히 놓고 어떤 것이 가장 강한지 비교하세요. OpenAI 호환 AI 엔드포인트를 직접 가져오세요.',
+    'card.sketchcheck.tag': 'AI 코치',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': '전신 사진 한 장으로 색 조화, 핏, 자리, 바꿀 점을 솔직하게 분석하고, 두 코디를 비교해 더 나은 쪽을 골라 보세요. 나만의 OpenAI 호환 AI 엔드포인트를 사용합니다.',
+    'card.stylecheck.tag': 'AI 스타일',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': '초안을 붙여 넣으면 철자, 문법, 명확성, 어조, 단어 선택 수정과 설명을 인라인으로 제공합니다. 자체 OpenAI 호환 AI 엔드포인트를 사용하세요.',
+    'card.proofread.tag': 'AI 글쓰기',
+
   },
 
   vn: {
@@ -1592,6 +1735,9 @@ const STR = {
     'card.lens.title': 'ScanQR',
     'card.lens.desc': 'Trình quét QR trực tiếp tối giản với lịch sử và dấu trang — mọi thứ lưu cục bộ trong trình duyệt của bạn.',
     'card.lens.tag': 'Máy quét',
+    'card.sgqr.title': 'SGQR Studio',
+    'card.sgqr.desc': 'Tạo áp phích SGQR có thể in và mã QR PayNow với số tiền cố định tùy chọn — hỗ trợ ví bổ sung, tất cả trong trình duyệt.',
+    'card.sgqr.tag': 'Tạo QR',
 
     'card.pdfmerge.title': 'PDF Merge',
     'card.pdfmerge.desc': 'Gộp nhiều PDF thành một, sắp xếp lại và xoay trang, loại bỏ những trang bạn không cần.',
@@ -1709,6 +1855,15 @@ const STR = {
     'contact.errName': 'Vui lòng nhập tên của bạn.',
     'contact.errEmail': 'Vui lòng nhập địa chỉ email hợp lệ.',
     'contact.errMessage': 'Tin nhắn quá ngắn — vui lòng viết ít nhất 10 ký tự.',
+    'card.sketchcheck.title': 'SketchCheck AI',
+    'card.sketchcheck.desc': 'Tải bản vẽ lên để nhận phê bình có chấm điểm về tỷ lệ, phối cảnh, chất lượng nét, bóng và bố cục — hoặc so sánh tới sáu bản vẽ và xem bản nào ấn tượng nhất. Mang theo endpoint AI tương thích OpenAI của riêng bạn.',
+    'card.sketchcheck.tag': 'Huấn luyện AI',
+    'card.stylecheck.title': 'StyleCheck AI',
+    'card.stylecheck.desc': 'Tải ảnh toàn thân lên để nhận đánh giá thẳng thắn về phối màu, độ vừa, dịp mặc và điểm cần sửa — rồi so sánh hai bộ đồ và giữ lại bộ đẹp hơn. Dùng endpoint AI tương thích OpenAI của riêng bạn.',
+    'card.stylecheck.tag': 'Phong cách AI',
+    'card.proofread.title': 'Proofread AI',
+    'card.proofread.desc': 'Dán bản nháp và nhận các sửa lỗi chính tả, ngữ pháp, độ rõ, giọng điệu và chọn từ ngay trong văn bản kèm giải thích. Dùng endpoint AI tương thích OpenAI của riêng bạn.',
+    'card.proofread.tag': 'Viết AI',
   },
 };
 
@@ -1752,5 +1907,6 @@ export function applyStaticI18n() {
       const idx = pair.indexOf(':');
       if (idx > 0) el.setAttribute(pair.slice(0, idx).trim(), t(pair.slice(idx + 1).trim()));
     });
+
   });
 }
