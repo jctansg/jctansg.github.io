@@ -99,11 +99,13 @@
         { "@type": "ListItem", "position": 31, "item": { "@type": "VideoGame", "name": "DOS Defender", "url": "https://jctansg.github.io/dos-defender/", "genre": "Simulation", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
         { "@type": "ListItem", "position": 32, "item": { "@type": "WebApplication", "name": "Lingo AI", "url": "https://jctansg.github.io/lingo-ai/", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
         { "@type": "ListItem", "position": 33, "item": { "@type": "WebApplication", "name": "HomeCook AI", "url": "https://jctansg.github.io/homecook-ai/", "applicationCategory": "LifestyleApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
-        { "@type": "ListItem", "position": 34, "item": { "@type": "WebApplication", "name": "SGQR Studio", "url": "https://jctansg.github.io/sgqr-paynow/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } }
+        { "@type": "ListItem", "position": 34, "item": { "@type": "WebApplication", "name": "SGQR / Paynow", "url": "https://jctansg.github.io/sgqr-paynow/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } }
 ,
         { "@type": "ListItem", "position": 35, "item": { "@type": "WebApplication", "name": "SketchCheck AI", "url": "https://jctansg.github.io/sketchcheck-ai/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
         { "@type": "ListItem", "position": 36, "item": { "@type": "WebApplication", "name": "StyleCheck AI", "url": "https://jctansg.github.io/stylecheck-ai/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
-        { "@type": "ListItem", "position": 37, "item": { "@type": "WebApplication", "name": "Proofread AI", "url": "https://jctansg.github.io/proofread-ai/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } }
+        { "@type": "ListItem", "position": 37, "item": { "@type": "WebApplication", "name": "Proofread AI", "url": "https://jctansg.github.io/proofread-ai/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
+        { "@type": "ListItem", "position": 38, "item": { "@type": "WebApplication", "name": "Baby Names AI", "url": "https://jctansg.github.io/babynames-ai/", "applicationCategory": "LifestyleApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
+        { "@type": "ListItem", "position": 39, "item": { "@type": "WebApplication", "name": "4D TOTO AI", "url": "https://jctansg.github.io/4dtoto-ai/", "applicationCategory": "UtilitiesApplication", "isAccessibleForFree": true, "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } }
       ]
     }
   ]
@@ -165,7 +167,7 @@
   </div>
 
   <!-- ══════════ AI ══════════ -->
-  <section id="aikit" class="proj">
+  <section id="ai" class="proj">
     <div class="proj-head" style="--accent:var(--ai)">
       <span class="dot"></span>
       <h3>Gen AI · Agents · Harnesses</h3>
@@ -397,14 +399,23 @@
         <p data-i18n-html="card.proofread.desc">Paste a draft and get inline spelling, grammar, clarity, tone and word-choice fixes with explanations. Bring your own OpenAI-compatible AI endpoint.</p>
         <span class="tag" data-i18n="card.proofread.tag">AI Writing</span>
       </a>
+      <a class="card" href="babynames-ai/" style="--accent:#392a3e;--glow:rgba(57,42,62,.12)">
+        <div class="top">
+          <span class="icon"><img src="babynames-ai/icon.svg" alt="" loading="lazy"></span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+        <h3 data-i18n="card.babynames.title">Baby Names AI</h3>
+        <p data-i18n-html="card.babynames.desc">Describe a mood or aesthetic and get baby names with meanings and pronunciation that work across two languages — with an optional AI curator.</p>
+        <span class="tag" data-i18n="card.babynames.tag">Baby Names</span>
+      </a>
     </div>
   </section>
-  <!-- ══════════ QRKit ══════════ -->
-  <section id="qrkit" class="proj">
+  <!-- ══════════ QR ══════════ -->
+  <section id="qr" class="proj">
     <div class="proj-head" style="--accent:var(--qr)">
       <span class="dot"></span>
       <h3>QR and barcodes</h3>
-      <span class="sub" data-i18n-html="proj.qrkit.sub">— scannez et lisez des QR codes</span>
+      <span class="sub" data-i18n-html="proj.qr.sub">— scannez et lisez des QR codes</span>
     </div>
     <div class="grid">
       <a class="card" href="coderead/fr.html" style="--accent:var(--qr);--glow:rgba(59,108,246,.12)">
@@ -425,23 +436,42 @@
         <p data-i18n-html="card.lens.desc">A minimal live QR scanner with history and bookmarks — everything stored locally in your browser.</p>
         <span class="tag" data-i18n="card.lens.tag">Scanner</span>
       </a>
+    </div>
+  </section>
+  <!-- ══════════ Singapore ══════════ -->
+  <section id="singapore" class="proj">
+    <div class="proj-head" style="--accent:#e3386b">
+      <span class="dot"></span>
+      <h3 data-i18n="proj.singapore.title">Singapore</h3>
+      <span class="sub" data-i18n-html="proj.singapore.sub">— Singapore payments &amp; numbers</span>
+    </div>
+    <div class="grid">
       <a class="card" href="sgqr-paynow/" style="--accent:#e3386b;--glow:rgba(227,56,107,.12)">
         <div class="top">
           <span class="icon"><img src="sgqr-paynow/icon.svg" alt="" loading="lazy"></span>
           <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         </div>
-        <h3 data-i18n="card.sgqr.title">SGQR Studio</h3>
+        <h3 data-i18n="card.sgqr.title">SGQR / Paynow</h3>
         <p data-i18n-html="card.sgqr.desc">Generate printable SGQR posters and PayNow QR codes with an optional fixed amount — extra wallets supported, all in your browser.</p>
         <span class="tag" data-i18n="card.sgqr.tag">QR Maker</span>
+      </a>
+      <a class="card" href="4dtoto-ai/" style="--accent:#22314a;--glow:rgba(34,49,74,.12)">
+        <div class="top">
+          <span class="icon"><img src="4dtoto-ai/icon.svg" alt="" loading="lazy"></span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+        </div>
+        <h3 data-i18n="card.fourdtoto.title">4D TOTO AI</h3>
+        <p data-i18n-html="card.fourdtoto.desc">Turn a dream, a memory or an omen into 4D sets and TOTO lines with a reason for every number — on-device by default, with an optional AI curator.</p>
+        <span class="tag" data-i18n="card.fourdtoto.tag">Dream Numbers</span>
       </a>
     </div>
   </section>
   <!-- ══════════ PDF ══════════ -->
-  <section id="pdfkit" class="proj">
+  <section id="pdf" class="proj">
     <div class="proj-head" style="--accent:var(--pdf)">
       <span class="dot"></span>
       <h3>PDF</h3>
-      <span class="sub" data-i18n-html="proj.pdfkit.sub">— merge, convert &amp; inspect PDFs</span>
+      <span class="sub" data-i18n-html="proj.pdf.sub">— merge, convert &amp; inspect PDFs</span>
     </div>
     <div class="grid">
       <a class="card" href="pdfmerge/fr.html" style="--accent:var(--pdf);--glow:rgba(124,124,255,.12)">
@@ -474,11 +504,11 @@
     </div>
   </section>
   <!-- ══════════ IMAGE ══════════ -->
-  <section id="imagekit" class="proj">
+  <section id="image" class="proj">
     <div class="proj-head" style="--accent:var(--img)">
       <span class="dot"></span>
       <h3>IMAGE</h3>
-      <span class="sub" data-i18n-html="proj.imagekit.sub">— convert &amp; edit images on-device</span>
+      <span class="sub" data-i18n-html="proj.image.sub">— convert &amp; edit images on-device</span>
     </div>
     <div class="grid">
       <a class="card" href="imageconvert/fr.html" style="--accent:var(--img);--glow:rgba(16,185,129,.12)">
@@ -502,11 +532,11 @@
     </div>
   </section>
   <!-- ══════════ TEXT ══════════ -->
-  <section id="textkit" class="proj">
+  <section id="text" class="proj">
     <div class="proj-head" style="--accent:var(--text)">
       <span class="dot"></span>
       <h3>TEXT &amp; DATA</h3>
-      <span class="sub" data-i18n-html="proj.textkit.sub">— text &amp; data editors</span>
+      <span class="sub" data-i18n-html="proj.text.sub">— text &amp; data editors</span>
     </div>
     <div class="grid">
       <a class="card" href="markdownedit/fr.html" style="--accent:var(--text);--glow:rgba(75,98,75,.12)">
