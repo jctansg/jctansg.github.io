@@ -40,6 +40,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Monitor website availability and response time from your browser — private, free and installable as a PWA.",
     'card.sitecheck.tag': "Monitor",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Track network speed, latency, jitter, and connection stability with recurring browser checks.',
+    'card.netcheck.tag': 'Network',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'QR &amp; barcode reader for camera, photos and files. Decodes links, JSON, Wi-Fi, contacts and payments — with a private scan history.',
@@ -206,6 +209,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "在浏览器中监控网站可用性和响应时间——私密、免费，可作为 PWA 安装。",
     'card.sitecheck.tag': "监控",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': '通过浏览器定期检测，持续跟踪网速、延迟、抖动和连接稳定性。',
+    'card.netcheck.tag': '网络',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': '适用于摄像头、照片和文件的二维码与条码读取器。解码链接、JSON、Wi-Fi、联系人和支付信息——并带有私密的扫描历史。',
@@ -372,6 +378,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "ब्राउज़र से वेबसाइट की उपलब्धता और प्रतिक्रिया समय देखें — निजी, मुफ़्त और PWA के रूप में इंस्टॉल करने योग्य।",
     'card.sitecheck.tag': "मॉनिटर",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'ब्राउज़र में नियमित जाँच से नेटवर्क गति, विलंबता, जिटर और कनेक्शन की स्थिरता ट्रैक करें।',
+    'card.netcheck.tag': 'नेटवर्क',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'कैमरा, फ़ोटो और फ़ाइलों के लिए QR और बारकोड रीडर। लिंक, JSON, Wi-Fi, संपर्क और भुगतान डिकोड करता है — निजी स्कैन इतिहास के साथ।',
@@ -538,6 +547,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Supervisa la disponibilidad y el tiempo de respuesta de sitios desde tu navegador: privado, gratis e instalable como PWA.",
     'card.sitecheck.tag': "Monitor",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Sigue la velocidad, latencia, fluctuación y estabilidad de tu conexión con comprobaciones periódicas en el navegador.',
+    'card.netcheck.tag': 'Red',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'Lector de QR y códigos de barras para cámara, fotos y archivos. Decodifica enlaces, JSON, Wi-Fi, contactos y pagos — con historial de escaneo privado.',
@@ -704,6 +716,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Surveillez la disponibilité et le temps de réponse des sites depuis votre navigateur — privé, gratuit et installable en PWA.",
     'card.sitecheck.tag': "Surveillance",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Suivez le débit, la latence, la gigue et la stabilité de votre connexion avec des vérifications périodiques dans le navigateur.',
+    'card.netcheck.tag': 'Réseau',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'Lecteur QR et codes-barres pour caméra, photos et fichiers. Décode liens, JSON, Wi-Fi, contacts et paiements — avec un historique de scan privé.',
@@ -870,6 +885,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Pantau ketersediaan dan waktu respons situs dari browser — pribadi, gratis, dan dapat dipasang sebagai PWA.",
     'card.sitecheck.tag': "Monitor",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Pantau kecepatan, latensi, jitter, dan kestabilan koneksi dengan pemeriksaan berkala di browser.',
+    'card.netcheck.tag': 'Jaringan',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'Pembaca QR &amp; barcode untuk kamera, foto, dan file. Mendekode tautan, JSON, Wi-Fi, kontak, dan pembayaran — dengan riwayat pindai privat.',
@@ -1036,6 +1054,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Monitore a disponibilidade e o tempo de resposta de sites pelo navegador — privado, gratuito e instalável como PWA.",
     'card.sitecheck.tag': "Monitorar",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Acompanhe velocidade, latência, jitter e estabilidade da conexão com verificações periódicas no navegador.',
+    'card.netcheck.tag': 'Rede',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'Leitor de QR e código de barras para câmera, fotos e arquivos. Decodifica links, JSON, Wi-Fi, contatos e pagamentos — com histórico de leituras privado.',
@@ -1202,6 +1223,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Следите за доступностью и временем отклика сайтов из браузера — приватно, бесплатно и устанавливается как PWA.",
     'card.sitecheck.tag': "Мониторинг",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Отслеживайте скорость, задержку, джиттер и стабильность подключения с помощью регулярных проверок в браузере.',
+    'card.netcheck.tag': 'Сеть',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'Сканер QR-кодов и штрихкодов для камеры, фото и файлов. Расшифровывает ссылки, JSON, Wi-Fi, контакты и платежи — с приватной историей сканирований.',
@@ -1368,6 +1392,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "راقب توفر المواقع ووقت الاستجابة من المتصفح — خاص ومجاني ويمكن تثبيته كتطبيق ويب تقدمي.",
     'card.sitecheck.tag': "مراقبة",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'تابع سرعة الشبكة وزمن الاستجابة والتذبذب واستقرار الاتصال عبر فحوصات دورية في المتصفح.',
+    'card.netcheck.tag': 'شبكة',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'قارئ QR والباركود للكاميرا والصور والملفات. يفك روابط وJSON وWi-Fi وجهات الاتصال والمدفوعات — مع سجل مسح خاص.',
@@ -1534,6 +1561,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "ブラウザーでウェブサイトの可用性と応答時間を監視 — プライベートで無料、PWA としてインストール可能。",
     'card.sitecheck.tag': "監視",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'ブラウザーで定期的にチェックし、通信速度、レイテンシー、ジッター、接続の安定性を記録します。',
+    'card.netcheck.tag': 'ネットワーク',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'カメラ・写真・ファイル対応のQR＆バーコードリーダー。リンク、JSON、Wi-Fi、連絡先、決済をデコード — プライベートなスキャン履歴付き。',
@@ -1700,6 +1730,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "브라우저에서 웹사이트 연결 상태와 응답 시간을 확인하세요 — 비공개, 무료, PWA 설치 가능.",
     'card.sitecheck.tag': "모니터링",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': '브라우저에서 정기적으로 검사해 네트워크 속도, 지연 시간, 지터, 연결 안정성을 추적하세요.',
+    'card.netcheck.tag': '네트워크',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': '카메라, 사진, 파일용 QR & 바코드 리더. 링크, JSON, Wi-Fi, 연락처, 결제를 디코딩 — 비공개 스캔 기록 포함.',
@@ -1866,6 +1899,9 @@ const STR = {
     'card.sitecheck.title': 'SiteCheck',
     'card.sitecheck.desc': "Theo dõi tính khả dụng và thời gian phản hồi của trang web ngay trong trình duyệt — riêng tư, miễn phí và cài đặt được như PWA.",
     'card.sitecheck.tag': "Giám sát",
+    'card.netcheck.title': 'NetCheck',
+    'card.netcheck.desc': 'Theo dõi tốc độ mạng, độ trễ, jitter và độ ổn định kết nối qua các lần kiểm tra định kỳ trong trình duyệt.',
+    'card.netcheck.tag': 'Mạng',
 
     'card.coderead.title': 'CodeRead',
     'card.coderead.desc': 'Trình đọc QR & mã vạch cho camera, ảnh và tệp. Giải mã liên kết, JSON, Wi-Fi, danh bạ và thanh toán — kèm lịch sử quét riêng tư.',
