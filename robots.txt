@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jctansg.github.io/sitemap.xml
+Sitemap: https://jctansg.github.io/sitemap-index.xml
