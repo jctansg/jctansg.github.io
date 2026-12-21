@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro'
+import { PREFIXED_LOCALES, type Lang } from '../../lib/locales'
+import Badges from '../../pageComponents/Badges.astro'
+
+export function getStaticPaths() {
+  return PREFIXED_LOCALES.map((locale) => ({
+    params: { locale: locale.prefix },
+    props: { lang: locale.code },
+  }))
+}
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+---
+
+<Base>
+  <Badges lang={lang} />
+</Base>

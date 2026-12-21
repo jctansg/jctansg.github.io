@@ -1,0 +1,34 @@
+---
+import { translate, getLang, type Lang } from '../lib/i18n'
+import Annotation from '../components/Annotation.astro'
+import Container from '../components/Container.astro'
+import Jungle from '../components/Jungle.astro'
+import Portfolio from '../components/Portfolio.astro'
+import Shell from '../components/Shell.astro'
+import TornPortrait from '../components/TornPortrait.astro'
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props
+const t = (key: string) => translate(lang, key)
+const pathname = Astro.url.pathname
+---
+<Shell lang={lang} pathname={pathname}>
+  <section aria-labelledby="hero-title" class="relative isolate overflow-hidden">
+    <Container class="relative z-10 grid min-h-[max(720px,calc(100svh-150px))] items-start pt-14 pb-[290px] sm:pb-[360px] lg:min-h-[max(740px,calc(100svh-150px))] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:pt-16 lg:pb-[300px]">
+      <div class="relative mx-auto w-[260px] sm:w-[330px] lg:mx-0 lg:ml-[6%] lg:w-[min(100%,400px)] xl:ml-[14%]">
+        <TornPortrait alt={t('hero.portraitAlt')} />
+        <Annotation class="absolute top-[-8%] left-[-46%] hidden -rotate-6 lg:flex" arrow="after" arrowClass="mt-6 rotate-[14deg]"><span data-i18n="hero.noteMe">{t('hero.noteMe')}</span></Annotation>
+        <Annotation class="absolute top-[-10%] end-[-64%] hidden rotate-[5deg] text-[16px] lg:flex xl:end-[-80%]" arrow="before" bend={-1} arrowClass="mt-12 -rotate-[18deg] -scale-x-100 rotate-180"><span data-i18n="hero.noteHair">{t('hero.noteHair')}</span></Annotation>
+        <Annotation class="absolute bottom-[-30%] left-[46%] hidden rotate-[-4deg] text-[16px] lg:flex" arrow="before" arrowClass="-mt-10 rotate-[30deg]"><span data-i18n="hero.notePhoto">{t('hero.notePhoto')}</span></Annotation>
+      </div>
+      <div class="mt-10 text-center lg:mt-0 lg:text-left">
+        <h1 id="hero-title" class="hero-title font-display text-[44px] leading-[0.98] font-extrabold tracking-[-0.012em] text-yellow sm:text-[56px] lg:text-[56px] xl:text-[64px]">
+          <span data-i18n="hero.title1">{t('hero.title1')}</span><br /><span data-i18n="hero.title2">{t('hero.title2')}</span>
+        </h1>
+        <p class="hero-body mx-auto mt-7 max-w-[480px] font-hand text-[24px] leading-[1.6] text-cyan sm:text-[27px] lg:mx-0" data-i18n="hero.body">{t('hero.body')}</p>
+      </div>
+    </Container>
+    <Jungle />
+  </section>
+  <Portfolio />
+</Shell>

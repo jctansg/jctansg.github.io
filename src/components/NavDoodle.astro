@@ -1,0 +1,38 @@
+---
+import { cx } from '../lib/cx'
+interface Props { name: 'badges' | 'share' | 'contact' | 'language' | 'github'; class?: string }
+const { name, class: className } = Astro.props
+const common = { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
+---
+{name === 'badges' && (
+  <svg viewBox="0 0 46 40" class={className} aria-hidden {...common}>
+    <path d="M18.2 27.8 L15 38 L21.3 34.6 L27.6 38 L24.2 27.8" />
+    <path d="M23 2.4 L28.6 6.6 L35.4 9.3 L34.4 16.5 L35.4 23.8 L28.6 26.5 L23 31 L17.3 26.5 L10.4 23.8 L11.5 16.5 L10.4 9.3 L17.3 6.6 Z" />
+    <circle cx="23" cy="16.6" r="5.6" />
+    <path d="M20.4 16.6 l2 2.2 3.8 -4.4" />
+  </svg>
+)}
+{name === 'share' && (
+  <svg viewBox="0 0 46 40" class={className} aria-hidden {...common}>
+    <circle cx="33.5" cy="9.5" r="5.2" /><circle cx="11.5" cy="20" r="5.2" /><circle cx="33.5" cy="30.5" r="5.2" />
+    <path d="M16.5 17.6 C20.5 15.6 25.2 13.2 28.5 11.8" />
+    <path d="M16.5 22.4 C20.5 24.4 25.2 26.8 28.5 28.2" />
+  </svg>
+)}
+{name === 'contact' && (
+  <svg viewBox="0 0 46 40" class={className} aria-hidden {...common}>
+    <path d="M6.5 9.5 L39.5 9.5 Q41.5 9.5 41.5 11.5 L41.5 30.5 Q41.5 32.5 39.5 32.5 L6.5 32.5 Q4.5 32.5 4.5 30.5 L4.5 11.5 Q4.5 9.5 6.5 9.5 Z" />
+    <path d="M5.5 11.5 L23 23.5 L40.5 11.5" /><path d="M5.5 31 L16.5 21" /><path d="M40.5 31 L29.5 21" />
+  </svg>
+)}
+{name === 'language' && (
+  <svg viewBox="0 0 44 40" class={className} aria-hidden {...common}>
+    <circle cx="22" cy="20" r="15.2" /><ellipse cx="22" cy="20" rx="6.3" ry="15.2" />
+    <path d="M7.4 14.3 C14 12.9 30 12.9 36.6 14.3" /><path d="M7.4 25.7 C14 27.1 30 27.1 36.6 25.7" />
+  </svg>
+)}
+{name === 'github' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" class={cx('shrink-0', className)} aria-hidden>
+    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.11-.74.4-1.25.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+  </svg>
+)}

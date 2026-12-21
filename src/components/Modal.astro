@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro'
+interface Props { title: string; id?: string }
+const { title, id } = Astro.props
+const modalId = id ?? `modal-${Math.random().toString(36).slice(2, 9)}`
+const titleId = `${modalId}-title`
+---
+<div class="modal-root fixed inset-0 z-[80] flex items-end justify-center p-3 sm:items-center sm:p-6" data-modal={modalId} hidden>
+  <div class="absolute inset-0 bg-night-deep/75" data-modal-backdrop aria-hidden></div>
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby={titleId}
+    tabindex="-1"
+    data-modal-panel
+    class="relative flex max-h-[calc(100svh-24px)] w-full max-w-[520px] flex-col overflow-hidden rounded-[var(--radius-panel)] border-2 border-yellow bg-night shadow-[8px_8px_0_var(--color-pink)] focus:outline-none modal-enter"
+  >
+    <div class="flex items-start justify-between gap-4 px-6 pt-6">
+      <h2 id={titleId} class="font-display text-[28px] leading-tight font-extrabold text-yellow">{title}</h2>
+      <button type="button" data-modal-close aria-label="Close" class="round -mt-1 -mr-2 flex size-11 items-center justify-center rounded-full text-muted hover:bg-night-2 hover:text-paper">
+        <Icon name="X" size={20} ariaHidden />
+      </button>
+    </div>
+    <div class="overflow-y-auto px-6 pt-3 pb-6"><slot /></div>
+  </div>
+</div>

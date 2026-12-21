@@ -1,0 +1,12 @@
+---
+import { SITE } from '../content'
+import { cx } from '../lib/cx'
+import { href } from '../lib/i18n'
+interface Props { class?: string; size?: 'md' | 'lg' }
+const { class: className, size = 'md' } = Astro.props
+---
+<a href={href('/')} data-i18n-href="/" aria-label={`${SITE.name}, home`} class={cx('group inline-flex min-h-12 items-center rounded-[12px] px-1', className)}>
+  <span aria-hidden class={cx('logo-type block -rotate-2 leading-none transition-transform duration-200 group-hover:rotate-1', size === 'lg' ? 'text-[56px]' : 'text-[34px] md:text-[44px]')}>
+    {SITE.name}
+  </span>
+</a>

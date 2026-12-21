@@ -1,0 +1,86 @@
+---
+import { CERTIFICATES } from '../data/certificates'
+import { getBadgeImages } from '../lib/badges'
+import { translate, type Lang } from '../lib/i18n'
+import Chip from '../components/Chip.astro'
+import Container from '../components/Container.astro'
+import Reveal from '../components/Reveal.astro'
+import SectionHeading from '../components/SectionHeading.astro'
+import Shell from '../components/Shell.astro'
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props
+const t = (key: string, vars?: Record<string, string | number>) => translate(lang, key, vars)
+const badges = getBadgeImages()
+---
+<Shell lang={lang} pathname={Astro.url.pathname}>
+  <section id="badges-page" data-page="badges" aria-labelledby="badges-title" class="badges-page relative pt-12 pb-4 sm:pt-16">
+    <Container class="badges-container">
+      <SectionHeading as="h1" size="lg" class="badges-heading" kicker={t('badges.sub')}>
+        <Fragment slot="title"><span id="badges-title" class="badges-title" data-i18n="badges.title">{t('badges.title')}</span></Fragment>
+        <Fragment slot="body"><span data-i18n="badges.pageBody">{t('badges.pageBody')}</span></Fragment>
+      </SectionHeading>
+
+      <div id="badges-filters" class="badges-filters mt-8 flex flex-wrap gap-2.5" role="group" aria-label={t('badges.filterLabel')} data-badges-filters>
+        <Chip selected class="badges-filter badges-filter-certificates" data-filter="certificates"><span data-i18n="badges.filterCertificates">{t('badges.filterCertificates')}</span><span class="badges-filter-count font-mono text-[12px] opacity-70">{CERTIFICATES.length}</span></Chip>
+        <Chip class="badges-filter badges-filter-badges" data-filter="badges"><span data-i18n="badges.filterBadges">{t('badges.filterBadges')}</span><span class="badges-filter-count font-mono text-[12px] opacity-70">{badges.length}</span></Chip>
+      </div>
+
+      <ul id="certificates-list" data-section="certificates-list" data-badges-view="certificates" class="certificates-list mt-10 overflow-hidden rounded-[var(--radius-panel)] border-2 border-line-strong bg-night-2 shadow-[8px_8px_0_var(--color-cyan)]">
+        {CERTIFICATES.map((c) => (
+          <li id={`certificate-${c.id}`} data-certificate-id={c.id} class="certificate-item group border-b-2 border-dashed border-line last:border-b-0">
+            <div class="flex items-center gap-4 p-5 transition-colors duration-200 group-hover:bg-night-3/50 sm:gap-6 sm:px-7 sm:py-6">
+              <div class="min-w-0 flex-1">
+                <h3 id={`certificate-title-${c.id}`} class="certificate-title font-display text-[19px] leading-[1.12] font-extrabold text-balance text-yellow transition-colors group-hover:text-cyan sm:text-[23px]">{c.title}</h3>
+                <p class="certificate-issuer mt-1.5 font-mono text-[12px] font-bold text-muted sm:text-[13px]">{c.issuer} <span class="text-faint">·</span> {c.date}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <ul id="badges-grid" data-section="badges-grid" data-badges-view="badges" class="badges-grid mt-12 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-9 lg:grid-cols-5" hidden>
+        {badges.length ? badges.map((badge, i) => (
+          <li id={`badge-card-${badge.file}`} data-badge-file={badge.file}>
+            <Reveal delay={Math.min(i, 5) * 0.03} class="h-full">
+              <figure class="flex h-full flex-col items-center text-center">
+                <div class="flex aspect-square w-full items-center justify-center rounded-[var(--radius-card)] border-2 border-line-strong bg-night-2 p-3 shadow-[6px_6px_0_var(--color-night-deep)]">
+                  <img
+                    src={badge.src}
+                    alt={badge.label}
+                    loading="lazy"
+                    decoding="async"
+                    class="max-h-full max-w-full object-contain"
+                  />
+                </div>
+                <figcaption class="mt-3 font-display text-[14px] leading-tight font-extrabold text-yellow sm:text-[15px]">{badge.label}</figcaption>
+              </figure>
+            </Reveal>
+          </li>
+        )) : (
+          <li class="col-span-full rounded-[var(--radius-panel)] border-2 border-dashed border-line-strong bg-night-2 p-8 text-center font-hand text-[20px] text-cyan">
+            Drop badge images into <code class="font-mono text-yellow">public/badges/</code> to fill this book.
+          </li>
+        )}
+      </ul>
+    </Container>
+  </section>
+</Shell>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-badges-filters]')
+  if (root) {
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'))
+    const lists = Array.from(document.querySelectorAll<HTMLElement>('[data-badges-view]'))
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const view = chip.dataset.filter
+      chips.forEach((c) => {
+        const on = c === chip
+        c.setAttribute('aria-pressed', String(on))
+        c.classList.toggle('border-yellow', on); c.classList.toggle('bg-yellow', on); c.classList.toggle('text-night', on)
+        c.classList.toggle('border-line-strong', !on); c.classList.toggle('text-paper', !on)
+      })
+      lists.forEach((list) => { list.hidden = list.dataset.badgesView !== view })
+    }))
+  }
+</script>

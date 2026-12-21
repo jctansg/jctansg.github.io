@@ -1,0 +1,12 @@
+---
+import { cx } from '../lib/cx'
+import Arrow from './Arrow.astro'
+interface Props { class?: string; arrow?: 'before' | 'after'; arrowClass?: string; bend?: 1 | -1; tone?: 'paper' | 'cyan' | 'yellow' | 'pink' }
+const { class: className, arrow, arrowClass, bend = 1, tone = 'paper' } = Astro.props
+const color = { paper: 'text-paper', cyan: 'text-cyan', yellow: 'text-yellow', pink: 'text-pink-ink' }[tone]
+---
+<div class={cx('flex items-center gap-2 font-hand text-[17px] leading-[1.2]', color, className)}>
+  {arrow === 'before' && <Arrow bend={bend} class={cx('w-[72px] shrink-0 text-cyan', arrowClass)} />}
+  <p class="max-w-[230px]"><slot /></p>
+  {arrow === 'after' && <Arrow bend={bend} class={cx('w-[72px] shrink-0 text-cyan', arrowClass)} />}
+</div>

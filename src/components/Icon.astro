@@ -1,0 +1,32 @@
+---
+import { ICONS } from '../lib/icons'
+
+/* A Lucide icon rendered as inline SVG — no icon runtime needed in the browser. */
+interface Props {
+  name: keyof typeof ICONS | string
+  class?: string
+  size?: number | string
+  strokeWidth?: number
+  fill?: string
+  ariaHidden?: boolean
+  ariaLabel?: string
+}
+const { name, class: className, size = 24, strokeWidth = 2, fill = 'none', ariaHidden = true, ariaLabel } = Astro.props
+const body = ICONS[name] ?? ''
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={fill}
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden={ariaHidden ? 'true' : undefined}
+  aria-label={ariaLabel}
+  set:html={body}
+/>

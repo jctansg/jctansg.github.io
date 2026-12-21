@@ -1,0 +1,244 @@
+---
+import { getBadgeImages } from '../lib/badges'
+import { cx } from '../lib/cx'
+import { LANGS, translate, getLang, href } from '../lib/i18n'
+import Icon from './Icon.astro'
+import Logo from './Logo.astro'
+import NavDoodle from './NavDoodle.astro'
+import Squiggle from './Squiggle.astro'
+import ContactDialog from './ContactDialog.astro'
+import LangOptions from './LangOptions.astro'
+
+interface Props { lang?: string; pathname?: string }
+const { lang = 'en', pathname = '/' } = Astro.props
+const t = (key: string, vars?: Record<string, string | number>) => translate(lang as any, key, vars)
+const current = LANGS.find((l) => l.code === lang) ?? LANGS[0]
+const onBadges = pathname === '/badges' || pathname.startsWith('/badges/')
+const badgeCount = getBadgeImages().length
+
+const DESKTOP_ITEM = 'group relative flex flex-col items-center gap-2 rounded-[12px] px-1.5 pt-1 pb-2 text-yellow'
+const DESKTOP_ICON = 'flex h-[38px] items-end transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-translate-y-1 group-hover:-rotate-3'
+const DESKTOP_LABEL = 'font-mono text-[13px] font-bold whitespace-nowrap italic xl:text-[15px]'
+const DRAWER_ROW = 'flex min-h-16 w-full items-center gap-4 rounded-[18px] px-4 py-3 text-left text-yellow transition-colors'
+const GITHUB_URL = 'https://github.com/jctansg'
+const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opacity-0 transition-opacity group-hover:opacity-60 group-focus-visible:opacity-100'
+---
+<header class="relative z-40" data-nav>
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 pt-6 sm:px-8 lg:px-12 xl:px-[120px] xl:pt-11">
+    <Logo />
+    <nav aria-label={t('nav.label')} class="hidden lg:block" data-i18n-aria="nav.label">
+      <ul class="flex items-end gap-5 xl:gap-8">
+        <li>
+          <a href={href('/badges')} data-i18n-href="/badges" aria-current={onBadges ? 'page' : undefined} class={DESKTOP_ITEM}>
+            <span class={cx(DESKTOP_ICON, 'relative', onBadges && '-translate-y-1 -rotate-3')}>
+              <NavDoodle name="badges" class="h-[38px] w-auto" />
+              <span aria-hidden class="round absolute -top-1 -right-2.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-pink px-1 font-mono text-[11px] leading-none font-bold text-night">{badgeCount}</span>
+            </span>
+            <span class={DESKTOP_LABEL} data-i18n="nav.badges">{t('nav.badges')}</span>
+            <Squiggle class={cx('absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink transition-opacity', onBadges ? 'opacity-100' : 'opacity-0 group-hover:opacity-60 group-focus-visible:opacity-100')} />
+          </a>
+        </li>
+        <li>
+          <button type="button" data-nav-share class={DESKTOP_ITEM}>
+            <span class={DESKTOP_ICON}><NavDoodle name="share" class="h-[38px] w-auto" /></span>
+            <span class={DESKTOP_LABEL} data-i18n="nav.share">{t('nav.share')}</span>
+            <Squiggle class={sq} />
+          </button>
+        </li>
+        <li>
+          <button type="button" data-nav-contact class={DESKTOP_ITEM} aria-label={t('nav.contact')} data-i18n-aria="nav.contact">
+            <span class={DESKTOP_ICON}><NavDoodle name="contact" class="h-[38px] w-auto" /></span>
+            <span class={DESKTOP_LABEL} data-i18n="nav.contact">{t('nav.contact')}</span>
+            <Squiggle class={sq} />
+          </button>
+        </li>
+        <li class="relative">
+          <button type="button" data-lang-trigger aria-haspopup="dialog" aria-expanded="false" aria-controls="lang-panel" aria-label={`${t('nav.langAria')}: ${current.label}`} class={DESKTOP_ITEM}>
+            <span class={DESKTOP_ICON}><NavDoodle name="language" class="h-[38px] w-auto" /></span>
+            <span class={cx(DESKTOP_LABEL, 'inline-flex items-center gap-1')}>
+              <span data-lang-current-label>{current.label}</span>
+              <Icon name="ChevronDown" size={14} strokeWidth={2.4} class="size-3.5 shrink-0 transition-transform duration-200" ariaHidden />
+            </span>
+            <Squiggle class={sq} />
+          </button>
+          <div id="lang-panel" data-lang-panel role="dialog" aria-label={t('nav.langAria')} class="absolute end-0 top-[calc(100%+8px)] z-50 flex max-h-[min(620px,calc(100dvh-10rem))] w-[min(420px,calc(100vw-2rem))] origin-top flex-col overflow-hidden rounded-[24px] border-2 border-yellow bg-night-2 shadow-[8px_8px_0_var(--color-cyan)]" hidden>
+            <div class="flex shrink-0 items-center justify-between gap-3 px-4 pt-3.5 pb-2 sm:px-5 sm:pt-4">
+              <p class="font-hand text-[21px] leading-none text-cyan" data-i18n="nav.langAria">{t('nav.langAria')}</p>
+              <button type="button" data-lang-close aria-label={t('nav.close')} class="round inline-flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-line-strong text-yellow transition-colors hover:bg-yellow hover:text-night"><Icon name="X" size={14} ariaHidden /></button>
+            </div>
+            <LangOptions lang={lang} class="grid min-h-0 flex-1 gap-1 overflow-y-auto overscroll-contain px-2.5 pt-1 pb-2.5 sm:grid-cols-2" autofocus />
+          </div>
+        </li>
+        <li>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label={t('nav.githubAria')} class={DESKTOP_ITEM}>
+            <span class={DESKTOP_ICON}><NavDoodle name="github" class="size-[34px]" /></span>
+            <span class={DESKTOP_LABEL}>GitHub</span>
+            <Squiggle class={sq} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <button type="button" data-drawer-open aria-label={t('nav.open')} aria-expanded="false" aria-controls="mobile-menu" class="inline-flex size-12 shrink-0 items-center justify-center rounded-[14px] border-2 border-yellow text-yellow transition-colors hover:bg-night-2 lg:hidden">
+      <Icon name="Menu" size={24} ariaHidden />
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="fixed inset-0 z-[70] lg:hidden" data-drawer hidden>
+    <div class="absolute inset-0 bg-night-deep/70" data-drawer-backdrop aria-hidden></div>
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label={t('nav.label')} tabindex="-1" data-drawer-panel class="absolute inset-y-0 right-0 flex w-[min(100%,420px)] flex-col overflow-y-auto bg-night px-6 pt-6 pb-10 shadow-lift focus:outline-none">
+      <div class="flex shrink-0 items-center justify-between">
+        <Logo />
+        <button type="button" data-drawer-close data-autofocus aria-label={t('nav.close')} class="inline-flex size-12 items-center justify-center rounded-[14px] border-2 border-yellow text-yellow transition-colors hover:bg-night-2"><Icon name="X" size={24} ariaHidden /></button>
+      </div>
+      <ul class="mt-10 flex flex-col gap-2">
+        <li>
+          <a href={href('/badges')} data-i18n-href="/badges" data-drawer-close aria-current={onBadges ? 'page' : undefined} class={cx(DRAWER_ROW, onBadges ? 'bg-night-2' : 'hover:bg-night-2')}>
+            <span class="relative flex w-14 shrink-0 justify-center"><NavDoodle name="badges" class="h-9 w-auto" /><span aria-hidden class="round absolute -top-1.5 right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-pink px-1 font-mono text-[11px] leading-none font-bold text-night">{badgeCount}</span></span>
+            <span class="font-mono text-[18px] font-bold italic" data-i18n="nav.badges">{t('nav.badges')}</span>
+            <Icon name="ArrowUpRight" size={20} class="ms-auto size-5 shrink-0 rotate-45" ariaHidden />
+          </a>
+        </li>
+        <li><button type="button" data-drawer-share class={cx(DRAWER_ROW, 'hover:bg-night-2')}><span class="flex w-14 shrink-0 justify-center"><NavDoodle name="share" class="h-9 w-auto" /></span><span class="font-mono text-[18px] font-bold italic" data-i18n="nav.share">{t('nav.share')}</span></button></li>
+        <li><button type="button" data-drawer-contact class={cx(DRAWER_ROW, 'hover:bg-night-2')}><span class="flex w-14 shrink-0 justify-center"><NavDoodle name="contact" class="h-9 w-auto" /></span><span class="font-mono text-[18px] font-bold italic" data-i18n="nav.contact">{t('nav.contact')}</span></button></li>
+        <li>
+          <button type="button" data-drawer-lang-toggle aria-expanded="false" aria-controls="drawer-lang" class={cx(DRAWER_ROW, 'hover:bg-night-2')}>
+            <span class="flex w-14 shrink-0 justify-center"><NavDoodle name="language" class="h-9 w-auto" /></span>
+            <span class="font-mono text-[18px] font-bold italic" data-i18n="nav.language">{t('nav.language')}</span>
+            <span class="round ms-auto inline-flex h-6 min-w-9 shrink-0 items-center justify-center rounded-full border border-line-strong px-2 font-mono text-[11px] leading-none font-bold text-muted" data-lang-short>{current.short}</span>
+            <Icon name="ChevronDown" size={20} class="size-5 shrink-0 transition-transform duration-200" ariaHidden />
+          </button>
+          <div id="drawer-lang" data-drawer-lang class="overflow-hidden" hidden>
+            <LangOptions lang={lang} class="mt-2 grid gap-1 rounded-[18px] border-2 border-line bg-night-2/60 p-2" />
+          </div>
+        </li>
+        <li><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class={cx(DRAWER_ROW, 'hover:bg-night-2')}><span class="flex w-14 shrink-0 justify-center"><NavDoodle name="github" class="size-8" /></span><span class="font-mono text-[18px] font-bold italic">GitHub</span><Icon name="ArrowUpRight" size={20} class="ms-auto size-5 shrink-0" ariaHidden /></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <ContactDialog id="contact-dialog" lang={lang} />
+</header>
+
+<script>
+  import { setLang, getLang, LANGS, translate } from '../lib/i18n'
+  import { push } from '../lib/toast'
+  import { trapFocus } from '../lib/focusTrap'
+
+  async function copyLink(url: string) {
+    try {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); return }
+    } catch { /* try legacy */ }
+    const field = document.createElement('textarea')
+    field.value = url
+    field.setAttribute('readonly', '')
+    field.style.position = 'fixed'
+    field.style.opacity = '0'
+    document.body.appendChild(field)
+    field.select()
+    let ok = false
+    try { ok = document.execCommand('copy') } finally { field.remove() }
+    if (!ok) throw new Error('copy failed')
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-nav]').forEach((nav) => {
+    const langPanel = nav.querySelector<HTMLElement>('[data-lang-panel]')!
+    const langTrigger = nav.querySelector<HTMLButtonElement>('[data-lang-trigger]')!
+    const drawer = nav.querySelector<HTMLElement>('[data-drawer]')!
+    const drawerPanel = nav.querySelector<HTMLElement>('[data-drawer-panel]')!
+    const drawerOpen = nav.querySelector<HTMLButtonElement>('[data-drawer-open]')!
+    const drawerLang = nav.querySelector<HTMLElement>('[data-drawer-lang]')!
+    const drawerLangToggle = nav.querySelector<HTMLButtonElement>('[data-drawer-lang-toggle]')!
+    const contact = nav.querySelector<HTMLElement>('[data-modal="contact-dialog"]')!
+    let closeTrap: (() => void) | null = null
+
+    const share = async () => {
+      const url = window.location.href
+      const fallback = async () => {
+        try { await copyLink(url); push(translate(getLang(), 'nav.copied')) } catch { /* blocked */ }
+      }
+      if (typeof navigator.share === 'function') {
+        try { await navigator.share({ title: document.title, url }); return }
+        catch (err) { if ((err as DOMException)?.name === 'AbortError') return }
+      }
+      await fallback()
+    }
+
+    const openContact = () => {
+      contact.hidden = false
+      closeTrap = trapFocus(contact, closeContact)
+    }
+    const closeContact = () => {
+      contact.hidden = true
+      closeTrap?.()
+      closeTrap = null
+    }
+
+    const closeLang = (focus = false) => {
+      langPanel.hidden = true
+      langTrigger.setAttribute('aria-expanded', 'false')
+      if (focus) langTrigger.focus()
+    }
+    langTrigger.addEventListener('click', () => {
+      const open = langPanel.hidden
+      langPanel.hidden = !open
+      langTrigger.setAttribute('aria-expanded', String(open))
+      if (open) langPanel.querySelector<HTMLElement>('[role="option"][aria-selected="true"]')?.focus()
+    })
+    nav.querySelector('[data-lang-close]')!.addEventListener('click', () => closeLang(true))
+    document.addEventListener('pointerdown', (e) => {
+      if (!langPanel.hidden && !nav.contains(e.target as Node)) closeLang()
+    })
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !langPanel.hidden) { e.stopPropagation(); closeLang(true) }
+    })
+
+    nav.querySelectorAll<HTMLButtonElement>('[data-lang-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.langPick as any
+        setLang(next)
+        closeLang(true)
+      })
+    })
+
+    const closeDrawer = () => {
+      drawer.hidden = true
+      drawerOpen.setAttribute('aria-expanded', 'false')
+      drawerLang.hidden = true
+      drawerLangToggle.setAttribute('aria-expanded', 'false')
+      closeTrap?.()
+      closeTrap = null
+    }
+    drawerOpen.addEventListener('click', () => {
+      drawer.hidden = false
+      drawerOpen.setAttribute('aria-expanded', 'true')
+      closeTrap = trapFocus(drawerPanel, closeDrawer)
+    })
+    nav.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', closeDrawer))
+    nav.querySelector('[data-drawer-backdrop]')!.addEventListener('click', closeDrawer)
+    nav.querySelector('[data-drawer-share]')!.addEventListener('click', () => { closeDrawer(); void share() })
+    nav.querySelector('[data-drawer-contact]')!.addEventListener('click', () => { closeDrawer(); openContact() })
+    drawerLangToggle.addEventListener('click', () => {
+      drawerLang.hidden = !drawerLang.hidden
+      drawerLangToggle.setAttribute('aria-expanded', String(!drawerLang.hidden))
+    })
+
+    nav.querySelectorAll('[data-nav-share]').forEach((el) => el.addEventListener('click', () => void share()))
+    nav.querySelectorAll('[data-nav-contact]').forEach((el) => el.addEventListener('click', openContact))
+    contact.querySelectorAll('[data-modal-close]').forEach((el) => el.addEventListener('click', closeContact))
+    contact.querySelector('[data-modal-backdrop]')!.addEventListener('click', closeContact)
+
+    const mq = window.matchMedia('(min-width: 1024px)')
+    mq.addEventListener('change', () => { if (mq.matches) closeDrawer(); else closeLang() })
+
+    // Keep the language chrome reactive in place on English-only pages.
+    import('../lib/i18n').then(({ subscribeLang }) => subscribeLang((l) => {
+      const meta = LANGS.find((x) => x.code === l) ?? LANGS[0]
+      const label = nav.querySelector<HTMLElement>('[data-lang-current-label]')
+      if (label) label.textContent = meta.label
+      const short = nav.querySelector<HTMLElement>('[data-lang-short]')
+      if (short) short.textContent = meta.short
+    }))
+  })
+</script>

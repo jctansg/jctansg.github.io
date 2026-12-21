@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro'
+import { buttonClass, type ButtonVariant, type ButtonSize, type Force } from '../lib/buttonStyles'
+import { href } from '../lib/i18n'
+
+interface Props {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  loading?: boolean
+  icon?: string
+  iconRight?: string
+  force?: Force
+  to?: string
+  href?: string
+  class?: string
+  disabled?: boolean
+  type?: 'button' | 'submit'
+  [key: string]: any
+}
+const { variant, size, loading = false, icon, iconRight, force, to, href: external, class: className, disabled, type = 'button', ...rest } = Astro.props
+const cls = buttonClass(variant, size, className)
+const Tag = to || external ? 'a' : 'button'
+const targetHref = to ? href(to) : external
+---
+<Tag
+  {...(to || external ? { href: targetHref } : { type, disabled: disabled || loading, 'aria-busy': loading || undefined })}
+  {...rest}
+  data-force={force}
+  data-i18n-href={to}
+  class={cls}
+>
+  {loading ? <Icon name="Loader2" class="size-[1.1em] animate-spin" ariaHidden /> : icon ? <Icon name={icon} class="size-5" ariaHidden /> : null}
+  <span><slot /></span>
+  {!loading && iconRight && <Icon name={iconRight} class="size-5" ariaHidden />}
+</Tag>

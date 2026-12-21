@@ -1,0 +1,21 @@
+---
+import { LANGS, translate } from '../lib/i18n'
+import Icon from './Icon.astro'
+import { cx } from '../lib/cx'
+interface Props { lang: string; class?: string; autofocus?: boolean }
+const { lang, class: className, autofocus } = Astro.props
+const aria = translate(lang as any, 'nav.langAria')
+---
+<div role="listbox" aria-label={aria} data-lang-options tabindex={autofocus ? -1 : undefined} class={cx('min-h-0', className)}>
+  {LANGS.map((l) => {
+    const active = l.code === lang
+    return (
+      <button type="button" role="option" aria-selected={active ? 'true' : 'false'} data-lang-pick={l.code}
+        class={cx('flex min-h-11 items-center gap-2 rounded-[12px] px-2.5 py-2 text-left font-mono text-[12.5px] font-bold transition-colors', active ? 'bg-yellow text-night' : 'text-paper hover:bg-night-3 hover:text-yellow')}>
+        <span class={cx('round inline-flex h-6 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] leading-none font-bold', active ? 'border-night text-night' : 'border-line-strong text-muted')}>{l.short}</span>
+        <span class="min-w-0 flex-1 truncate">{l.label}</span>
+        {active && <Icon name="Check" size={16} strokeWidth={3} ariaHidden />}
+      </button>
+    )
+  })}
+</div>

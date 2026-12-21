@@ -1,0 +1,66 @@
+---
+import { translate } from '../lib/i18n'
+import { EMAIL_RE } from '../shared/validation'
+import Modal from './Modal.astro'
+import TextField from './TextField.astro'
+import TextAreaField from './TextAreaField.astro'
+import Button from './Button.astro'
+
+interface Props { id?: string; lang?: string }
+const { id = 'contact-dialog', lang = 'en' } = Astro.props
+const tr = (key: string) => translate(lang as any, key)
+const CONTACT_ENDPOINT = 'https://jctansg.alwaysdata.net/contact/'
+---
+<Modal id={id} title={tr('contact.title')}>
+  <form id="contactForm" action={CONTACT_ENDPOINT} method="post" enctype="application/x-www-form-urlencoded" novalidate data-contact-form class="flex flex-col gap-5">
+    <TextField id="contact-name" data-autofocus label={tr('contact.name')} name="name" autocomplete="name" maxlength={100} error="" />
+    <TextField id="contact-email" label={tr('contact.email')} type="email" name="email" inputmode="email" autocomplete="email" maxlength={200} error="" />
+    <TextAreaField id="contact-message" label={tr('contact.message')} name="message" rows={5} minlength={10} maxlength={5000} error="" />
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden class="sr-only" />
+    <p role="alert" class="text-[15px] font-semibold text-danger" data-contact-error hidden data-i18n="contact.error">{tr('contact.error')}</p>
+    <div class="flex flex-wrap justify-end gap-3">
+      <Button variant="ghost" data-modal-close data-i18n="nav.close">{tr('nav.close')}</Button>
+      <Button type="submit" data-i18n="contact.send">{tr('contact.send')}</Button>
+    </div>
+  </form>
+</Modal>
+
+<script>
+  import { EMAIL_RE } from '../shared/validation'
+  import { translate, getLang } from '../lib/i18n'
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const field = (name: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)!
+    const setErr = (name: string, msg: string) => {
+      const input = field(name)
+      const err = document.getElementById(`${input.id}-err`) as HTMLElement | null
+      if (err) {
+        err.textContent = msg
+        err.hidden = !msg
+      }
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false')
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault()
+      const lang = getLang()
+      const t = (k: string) => translate(lang, k)
+      const name = field('name').value.trim()
+      const email = field('email').value.trim()
+      const message = field('message').value.trim()
+      const next: Record<string, string> = {}
+      if (!name) next.name = t('contact.errName')
+      if (!EMAIL_RE.test(email)) next.email = t('contact.errEmail')
+      if (message.length < 10) next.message = t('contact.errMessage')
+      setErr('name', next.name ?? '')
+      setErr('email', next.email ?? '')
+      setErr('message', next.message ?? '')
+      if (Object.keys(next).length) {
+        const first = next.name ? 'name' : next.email ? 'email' : 'message'
+        field(first).focus()
+        return
+      }
+      form.submit()
+    })
+  })
+</script>

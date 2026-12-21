@@ -1,0 +1,9 @@
+---
+import { cx } from '../lib/cx'
+interface Props { class?: string; bend?: 1 | -1 }
+const { class: className, bend = 1 } = Astro.props
+---
+<svg viewBox="0 0 90 40" class={cx('pointer-events-none', className)} aria-hidden fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d={bend === 1 ? 'M3 10 C25 2 55 6 82 28' : 'M3 30 C25 38 55 34 82 12'} />
+  <path d={bend === 1 ? 'M70 27 L83 29 L80 16' : 'M70 13 L83 11 L80 24'} />
+</svg>

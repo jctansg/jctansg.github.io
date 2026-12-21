@@ -1,0 +1,18 @@
+---
+import { NOT_FOUND } from '../content'
+import { IMAGES } from '../lib/images'
+import Container from '../components/Container.astro'
+import Button from '../components/Button.astro'
+import Shell from '../components/Shell.astro'
+---
+<Shell pathname={Astro.url.pathname}>
+  <Container class="flex flex-col items-center pt-16 text-center lg:pt-24">
+    <p class="logo-type text-[120px] leading-none sm:text-[180px]" aria-hidden>404</p>
+    <img src={IMAGES.tiger} alt="" width={1100} height={620} class="-mt-6 w-[min(90%,460px)] animate-bob" />
+    <h1 class="mt-6 font-display text-[40px] leading-tight font-extrabold text-yellow sm:text-[54px]">{NOT_FOUND.title}</h1>
+    <p class="mt-3 max-w-[480px] font-hand text-[24px] text-cyan">{NOT_FOUND.body}</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <Button to="/">{NOT_FOUND.home}</Button>
+    </div>
+  </Container>
+</Shell>

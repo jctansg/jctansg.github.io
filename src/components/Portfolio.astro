@@ -1,0 +1,136 @@
+---
+import { CATEGORIES, PORTFOLIO_COUNT, type Category, type Project } from '../data/portfolio'
+import { cx } from '../lib/cx'
+import { translate, getLang } from '../lib/i18n'
+import Icon from './Icon.astro'
+import Badge from './Badge.astro'
+import Chip from './Chip.astro'
+import Container from './Container.astro'
+import Reveal from './Reveal.astro'
+import SectionHeading from './SectionHeading.astro'
+
+const lang = getLang()
+const t = (key: string, vars?: Record<string, string | number>) => translate(lang, key, vars)
+const SHADOW_INKS = ['var(--color-pink)', 'var(--color-cyan)', 'var(--color-yellow)', 'var(--color-violet)']
+const TILTS = [-1.1, 0.7, -0.4, 0.9, -0.7, 0.4]
+const stripDash = (s: string) => s.replace(/^\s*[—–-]\s*/, '')
+const isRtl = lang === 'ar'
+---
+<section id="portfolio" aria-labelledby="portfolio-title" class="relative scroll-mt-6 pt-20 pb-4 sm:pt-24" data-portfolio>
+  <Container>
+    <SectionHeading class="portfolio-heading">
+      <Fragment slot="title"><span id="portfolio-title" data-i18n="pf.title">{t('pf.title')}</span></Fragment>
+      <p slot="body" class="mt-4 max-w-[620px] text-[18px] leading-relaxed text-pretty text-muted" data-i18n="pf.body">{t('pf.body')}</p>
+      <Fragment slot="action"><Badge tone="cyan" class="h-9 px-3.5 text-[13.5px]" data-i18n="pf.count" data-i18n-vars={`{"n":${PORTFOLIO_COUNT}}`}>{t('pf.count', { n: PORTFOLIO_COUNT })}</Badge></Fragment>
+    </SectionHeading>
+    <p class="mb-2 -rotate-1 font-hand text-[22px] text-cyan" data-i18n="pf.kicker">{t('pf.kicker')}</p>
+
+    <div class="mt-8 flex flex-wrap gap-2.5" role="group" data-portfolio-filters aria-label={t('pf.filterLabel')}>
+      <Chip selected data-filter="all" data-i18n="pf.all">{t('pf.all')}<span class="font-mono text-[12px] opacity-70">{PORTFOLIO_COUNT}</span></Chip>
+      {CATEGORIES.map((c) => (
+        <Chip data-filter={c.id} data-i18n={`cat.${c.id}.title`}>{t(`cat.${c.id}.title`)}<span class="font-mono text-[12px] opacity-70">{c.projects.length}</span></Chip>
+      ))}
+    </div>
+
+    <div class="mt-16 flex flex-col gap-24 sm:mt-20">
+      {CATEGORIES.map((category) => (
+          <section id={`collection-${category.id}`} aria-labelledby={`collection-${category.id}-title`} class="scroll-mt-8" data-category={category.id}>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+              <h2 id={`collection-${category.id}-title`} class="font-display text-[28px] leading-none font-extrabold text-yellow sm:text-[36px]" data-i18n={`cat.${category.id}.title`}>{t(`cat.${category.id}.title`)}</h2>
+              <p class="font-hand text-[21px] leading-tight text-cyan sm:text-[23px]" data-i18n={`proj.${category.id}.sub`}>{stripDash(t(`proj.${category.id}.sub`))}</p>
+              <div class="ms-auto flex items-center gap-2.5">
+                <div class="portfolio-controls items-center gap-1.5" hidden>
+                  <button type="button" data-page="-1" aria-label={t('pf.prev')} class="inline-flex size-9 items-center justify-center rounded-full border-2 border-line-strong text-yellow transition-[background-color,color,border-color,transform] duration-150 hover:border-yellow hover:bg-yellow hover:text-night active:scale-95 disabled:pointer-events-none disabled:opacity-35">
+                    <Icon name="ChevronLeft" class={cx('size-4', isRtl && 'rotate-180')} strokeWidth={2.6} ariaHidden />
+                  </button>
+                  <button type="button" data-page="1" aria-label={t('pf.next')} class="inline-flex size-9 items-center justify-center rounded-full border-2 border-line-strong text-yellow transition-[background-color,color,border-color,transform] duration-150 hover:border-yellow hover:bg-yellow hover:text-night active:scale-95 disabled:pointer-events-none disabled:opacity-35">
+                    <Icon name="ChevronRight" class={cx('size-4', isRtl && 'rotate-180')} strokeWidth={2.6} ariaHidden />
+                  </button>
+                </div>
+                <Badge tone={category.tone} data-i18n="pf.count" data-i18n-vars={`{"n":${category.projects.length}}`}>{t('pf.count', { n: category.projects.length })}</Badge>
+              </div>
+            </div>
+            <ul class="portfolio-strip mt-9 grid gap-x-6 gap-y-9 sm:grid-cols-2 xl:grid-cols-3" data-strip>
+              {category.projects.map((project, i) => {
+                const style = `--card-ink:${SHADOW_INKS[i % SHADOW_INKS.length]};--card-tilt:${TILTS[i % TILTS.length]}deg`
+                return (
+                  <li class="h-full">
+                    <Reveal delay={Math.min(i, 5) * 0.04} class="h-full">
+                      <a href={`https://jctansg.github.io/${project.href}`} target="_blank" rel="noopener noreferrer" style={style}
+                        class="group relative flex h-full rotate-[var(--card-tilt)] flex-col rounded-[var(--radius-card)] border-2 border-line-strong bg-night-2 p-5 text-paper shadow-[6px_6px_0_var(--card-ink)] transition-[translate,rotate,box-shadow,border-color] duration-200 ease-[var(--ease-spring)] hover:-translate-y-1.5 hover:rotate-0 hover:border-yellow hover:shadow-[9px_9px_0_var(--card-ink)] focus-visible:-translate-y-1.5 focus-visible:rotate-0 focus-visible:border-yellow sm:p-6">
+                        <div class="flex items-start justify-between gap-3">
+                          <img src={project.icon} alt="" width={56} height={56} loading="lazy" decoding="async" class="size-14 rounded-[16px] border-2 border-night shadow-[3px_3px_0_var(--card-ink)] transition-transform duration-300 ease-[var(--ease-spring)] group-hover:-rotate-6 group-hover:scale-105" />
+                          <span class="round inline-flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-line-strong text-yellow transition-[background-color,color,border-color,rotate] duration-200 group-hover:rotate-12 group-hover:border-yellow group-hover:bg-yellow group-hover:text-night"><Icon name="ArrowUpRight" size={18} strokeWidth={2.6} ariaHidden /></span>
+                        </div>
+                        <h3 class="mt-5 font-display text-[23px] leading-[1.12] font-extrabold text-balance text-paper transition-colors group-hover:text-yellow" data-i18n={`card.${project.key}.title`}>{t(`card.${project.key}.title`)}</h3>
+                        <p class="mt-2.5 flex-1 text-[15.5px] leading-[1.65] text-muted" data-i18n={`card.${project.key}.desc`}>{t(`card.${project.key}.desc`)}</p>
+                        <div class="mt-5 flex items-center justify-between gap-3">
+                          <Badge tone={category.tone} data-i18n={`card.${project.key}.tag`}>{t(`card.${project.key}.tag`)}</Badge>
+                          <span class="font-mono text-[11.5px] font-bold whitespace-nowrap text-faint transition-colors group-hover:text-cyan" data-i18n="pf.visit">{t('pf.visit')}</span>
+                        </div>
+                      </a>
+                    </Reveal>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+      ))}
+    </div>
+  </Container>
+</section>
+
+<script>
+  function measure(section: HTMLElement) {
+    const el = section.querySelector<HTMLElement>('[data-strip]')!
+    const max = el.scrollWidth - el.clientWidth
+    const rtl = getComputedStyle(el).direction === 'rtl'
+    const x = rtl ? -el.scrollLeft : el.scrollLeft
+    const canScroll = max > 2
+    const controls = section.querySelector<HTMLElement>('.portfolio-controls')!
+    controls.hidden = !canScroll
+    const prev = controls.querySelector<HTMLButtonElement>('[data-page="-1"]')!
+    const next = controls.querySelector<HTMLButtonElement>('[data-page="1"]')!
+    prev.disabled = !canScroll || x <= 3
+    next.disabled = !canScroll || x >= max - 3
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-portfolio]').forEach((root) => {
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-category]'))
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'))
+
+    const applyFilter = (filter: string) => {
+      chips.forEach((chip) => {
+        const active = chip.dataset.filter === filter
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false')
+        chip.classList.toggle('border-yellow', active)
+        chip.classList.toggle('bg-yellow', active)
+        chip.classList.toggle('text-night', active)
+        chip.classList.toggle('border-line-strong', !active)
+        chip.classList.toggle('text-paper', !active)
+      })
+      sections.forEach((section) => {
+        section.hidden = filter !== 'all' && section.dataset.category !== filter
+      })
+      requestAnimationFrame(() => sections.forEach((s) => { if (!s.hidden) measure(s) }))
+    }
+
+    chips.forEach((chip) => chip.addEventListener('click', () => applyFilter(chip.dataset.filter!)))
+
+    sections.forEach((section) => {
+      const el = section.querySelector<HTMLElement>('[data-strip]')!
+      measure(section)
+      new ResizeObserver(() => measure(section)).observe(el)
+      el.addEventListener('scroll', () => measure(section), { passive: true })
+      section.querySelectorAll<HTMLButtonElement>('[data-page]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const first = el.querySelector<HTMLElement>('li')
+          const gap = Number.parseFloat(getComputedStyle(el).columnGap) || 14
+          const step = (first?.getBoundingClientRect().width ?? 280) + gap
+          const rtl = getComputedStyle(el).direction === 'rtl'
+          el.scrollBy({ left: Number(btn.dataset.page) * step * (rtl ? -1 : 1), behavior: 'smooth' })
+        })
+      })
+    })
+  })
+</script>

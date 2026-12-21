@@ -1,0 +1,16 @@
+---
+import { cx } from '../lib/cx'
+interface Props { kicker?: string; class?: string; as?: 'h1' | 'h2'; size?: 'md' | 'lg'; titleId?: string }
+const { kicker, class: className, as = 'h2', size = 'md', titleId } = Astro.props
+const Heading = as
+---
+<div class={cx('flex flex-col gap-5 md:flex-row md:items-end md:justify-between', className)}>
+  <div class="max-w-[760px]">
+    {kicker && <p class="mb-2 -rotate-1 font-hand text-[22px] text-cyan">{kicker}</p>}
+    <Heading class={cx('font-display leading-[1.02] font-extrabold tracking-[-0.01em] text-balance text-yellow', size === 'lg' ? 'text-[44px] sm:text-[60px] lg:text-[72px]' : 'text-[36px] sm:text-[46px] lg:text-[54px]')}>
+      <slot name="title" />
+    </Heading>
+    {Astro.slots.has('body') && <p class="mt-4 max-w-[620px] text-[18px] leading-relaxed text-pretty text-muted"><slot name="body" /></p>}
+  </div>
+  {Astro.slots.has('action') && <div class="shrink-0"><slot name="action" /></div>}
+</div>

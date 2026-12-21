@@ -1,0 +1,276 @@
+@import 'tailwindcss';
+
+/*
+  Wild Margins design tokens. A deep teal-navy night, three loud highlighter
+  inks (yellow, cyan, hot pink) plus violet and palm green, chunky rounded
+  display type, a handwriting voice for asides and a typewriter mono for
+  labels. Everything feels drawn in the margin of a notebook.
+
+  Everything rounded is a squircle (global rule below), so radii run a step
+  larger than a plain border-radius would. True circles opt out with .round.
+
+  Text-safe shades: pink-ink and violet-ink are the AA-safe text versions of
+  the brand pink and violet on the night background. The bright brand pink
+  stays for fills and large display type.
+*/
+@theme static {
+  --font-display: 'Sniglet', 'Arial Rounded MT Bold', ui-rounded, system-ui, sans-serif;
+  --font-hand: 'Gochi Hand', 'Comic Sans MS', ui-rounded, cursive;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-logo: 'Chewy', 'Sniglet', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito', ui-rounded, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Night */
+  --color-night: #032a39;
+  --color-night-2: #06384b;
+  --color-night-3: #0b4a61;
+  --color-night-deep: #021d28;
+  --color-line: #1a5970;
+  --color-line-strong: #2c7591;
+
+  /* Inks */
+  --color-yellow: #f7ef6e;
+  --color-yellow-deep: #e9dc35;
+  --color-cyan: #22ecea;
+  --color-cyan-deep: #12c4c2;
+  --color-pink: #ff2d78;
+  --color-pink-deep: #e01661;
+  --color-pink-ink: #ff6b9e;
+  --color-violet: #a66cf2;
+  --color-violet-ink: #c39cff;
+  --color-palm: #4fd65c;
+
+  /* Type on night */
+  --color-paper: #f4fbfb;
+  --color-muted: #a6c9d2;
+  --color-faint: #7fa9b5;
+
+  /* Status */
+  --color-danger: #ff7a8f;
+  --color-danger-fill: #ff4d6a;
+  --color-success: #6ff08a;
+
+  /* Radii (squircle-sized) */
+  --radius-xs: 8px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-panel: 30px;
+
+  /* Shadows: hard offset "sticker" shadows in brand inks */
+  --shadow-sticker: 6px 6px 0 var(--color-pink);
+  --shadow-sticker-cyan: 6px 6px 0 var(--color-cyan);
+  --shadow-sticker-sm: 3px 3px 0 var(--color-pink);
+  --shadow-ink: 4px 4px 0 var(--color-night-deep);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 30px 60px -24px rgb(0 0 0 / 0.65);
+  --shadow-glow: 0 0 0 1px rgb(34 236 234 / 0.25), 0 18px 50px -20px rgb(34 236 234 / 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 520ms;
+
+  --animate-sway: sway 6s ease-in-out infinite;
+  --animate-bob: bob 2.6s ease-in-out infinite;
+  --animate-wobble: wobble 3.2s ease-in-out infinite;
+  --animate-wave: wave 9s linear infinite;
+  --animate-pop: pop 0.5s var(--ease-spring) both;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-marquee: marquee 34s linear infinite;
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50% { transform: rotate(1.8deg); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(1.5deg) scale(1.015); }
+  }
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    corner-shape: squircle;
+    border-color: var(--color-line);
+  }
+  .round,
+  .round::before,
+  .round::after {
+    corner-shape: round;
+  }
+
+  html {
+    background-color: var(--color-night);
+    color-scheme: dark;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-night);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-pink);
+    color: #fff;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Chunky logo letters: yellow fill, a night outline inside a yellow outline. */
+@utility logo-type {
+  font-family: var(--font-logo);
+  color: var(--color-yellow);
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.06em var(--color-night);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 0 var(--color-yellow),
+    0.035em 0.035em 0 var(--color-yellow),
+    -0.035em 0.035em 0 var(--color-yellow),
+    0.035em -0.035em 0 var(--color-yellow),
+    -0.035em -0.035em 0 var(--color-yellow);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+@utility text-pretty {
+  text-wrap: pretty;
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/*
+  Portfolio slider. Below 900px the card grid collapses into a horizontal
+  snap-scroll strip, mirroring jctansg.github.io: mandatory snap locks cards
+  edge to edge, snap-stop always stops momentum at every card, and
+  overscroll-behavior-x keeps swipes from chaining into page scroll.
+*/
+.portfolio-controls {
+  display: none;
+}
+@media (max-width: 899px) {
+  .portfolio-controls {
+    display: inline-flex;
+  }
+  .portfolio-strip {
+    display: flex;
+    gap: 14px;
+    margin: calc(2.25rem - 10px) -8px 0;
+    padding: 10px 8px 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 8px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+  }
+  .portfolio-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .portfolio-strip > li {
+    flex: 0 0 min(78vw, 290px);
+    display: flex;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .portfolio-strip > li > * {
+    width: 100%;
+  }
+}
+
+/* --- Frameworkless interaction styles ----------------------------------- */
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal].is-visible {
+  animation: reveal-in 0.55s var(--ease-out) both;
+  animation-delay: var(--reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], [data-reveal].is-visible { opacity: 1; transform: none; animation: none; }
+}
+
+/* Hero entrance (replaces motion.div on the home hero) */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px) rotate(-2deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+@keyframes hero-body-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-title { animation: hero-in 0.7s var(--ease-out) both; }
+.hero-body  { animation: hero-body-in 0.7s var(--ease-out) 0.15s both; }
+
+/* Modal entrance */
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(30px) rotate(-2deg) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+.modal-enter { animation: modal-in 0.3s var(--ease-out) both; }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) rotate(-3deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+.toast-enter { animation: toast-in 0.3s var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-title, .hero-body, .modal-enter, .toast-enter { animation: none; }
+}
