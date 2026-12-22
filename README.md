@@ -1,6 +1,6 @@
 # JC Tan SG
 
-A static personal site for JC Tan. It showcases a large collection of ai-powered apps, utilities and games and a multi-language theeme built with Astro.
+A static personal site for JC Tan. It showcases a large collection of ai-powered apps, utilities and games and a multi-language theme built with Astro.
 
 **Live site:** https://jctansg.github.io/
 
