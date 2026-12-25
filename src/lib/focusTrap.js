@@ -4,16 +4,16 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
  * Keeps Tab inside `node` while active, closes on Escape and restores focus
  * to the opener. Returns a cleanup function.
  */
-export function trapFocus(node: HTMLElement, onClose: () => void): () => void {
-  const opener = document.activeElement as HTMLElement | null
+export function trapFocus(node, onClose) {
+  const opener = document.activeElement
   const items = () =>
-    Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    Array.from(node.querySelectorAll(FOCUSABLE)).filter(
       (el) => el.offsetParent !== null || el === document.activeElement,
     )
-  const first = node.querySelector<HTMLElement>('[data-autofocus]') ?? items()[0]
+  const first = node.querySelector('[data-autofocus]') ?? items()[0]
   requestAnimationFrame(() => (first ?? node).focus())
 
-  const onKey = (e: KeyboardEvent) => {
+  const onKey = (e) => {
     if (e.key === 'Escape') {
       e.stopPropagation()
       onClose()
@@ -22,7 +22,7 @@ export function trapFocus(node: HTMLElement, onClose: () => void): () => void {
     if (e.key !== 'Tab') return
     const list = items()
     if (!list.length) return
-    const i = list.indexOf(document.activeElement as HTMLElement)
+    const i = list.indexOf(document.activeElement)
     if (e.shiftKey && i <= 0) {
       e.preventDefault()
       list[list.length - 1].focus()

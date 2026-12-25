@@ -1,7 +1,5 @@
 ---
 import { cx } from '../lib/cx'
-import type { Force } from '../lib/buttonStyles'
-interface Props { selected?: boolean; force?: Force; class?: string; disabled?: boolean; tabIndex?: number; ariaLabel?: string }
 const { selected, force, class: className, disabled, tabIndex, ariaLabel } = Astro.props
 const attrs = { ...Astro.props }
 delete attrs.selected; delete attrs.force; delete attrs.class; delete attrs.disabled; delete attrs.tabIndex; delete attrs.ariaLabel; 

@@ -1,6 +1,5 @@
 ---
 import { cx } from '../lib/cx'
-interface Props { kicker?: string; class?: string; as?: 'h1' | 'h2'; size?: 'md' | 'lg'; titleId?: string }
 const { kicker, class: className, as = 'h2', size = 'md', titleId } = Astro.props
 const Heading = as
 ---

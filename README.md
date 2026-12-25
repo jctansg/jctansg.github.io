@@ -18,7 +18,7 @@ There are no blog pages, course pages, newsletter pages, sign-ups, or server API
 
 - Astro 7 with `output: 'static'`
 - Tailwind CSS 4 via Vite
-- Vanilla TypeScript for client behaviour
+- Vanilla JavaScript for client behaviour
 - No React, no Cloudflare, no Node adapter, no backend services
 
 ## Requirements
@@ -65,17 +65,17 @@ public/
 
 ### Site identity and canonical URL
 
-Edit `SITE` in `src/content.ts`. If the site moves off `https://jctansg.github.io`, change `SITE.url` so canonical links, hreflang, Open Graph URLs, JSON-LD, and the sitemap follow it.
+Edit `SITE` in `src/content.js`. If the site moves off `https://jctansg.github.io`, change `SITE.url` so canonical links, hreflang, Open Graph URLs, JSON-LD, and the sitemap follow it.
 
 ### Portfolio projects
 
-Project records live in `RAW_PROJECTS` in `src/data/portfolio.ts`. Each entry has an `id`, `key`, `href`, `icon`, and `category`. The icon should be an SVG in `public/projects/`.
+Project records live in `RAW_PROJECTS` in `src/data/portfolio.js`. Each entry has an `id`, `key`, `href`, `icon`, and `category`. The icon should be an SVG in `public/projects/`.
 
-Card title, description, and tag copy live in `PORTFOLIO_TEXT` in the same file, translated for every supported language. Category titles and interface labels live in `src/lib/i18n.ts`.
+Card title, description, and tag copy live in `PORTFOLIO_TEXT` in the same file, translated for every supported language. Category titles and interface labels live in `src/lib/i18n.js`.
 
 ### Certificates
 
-Edit `CERTIFICATES` in `src/data/certificates.ts`. Certificates are English-only by design and appear unchanged on every locale. Each entry has an `id`, `title`, `issuer`, and `date`.
+Edit `CERTIFICATES` in `src/data/certificates.js`. Certificates are English-only by design and appear unchanged on every locale. Each entry has an `id`, `title`, `issuer`, and `date`.
 
 ### Badges
 
@@ -88,19 +88,19 @@ Put badge images in `public/badges/`. Supported formats are PNG, JPG, JPEG, WebP
 
 ### Translations
 
-- `src/lib/locales.ts` defines the supported languages and URL prefixes.
-- `src/lib/i18n.ts` holds interface chrome and category titles.
-- `src/data/portfolio.ts` holds translated project card copy.
+- `src/lib/locales.js` defines the supported languages and URL prefixes.
+- `src/lib/i18n.js` holds interface chrome and category titles.
+- `src/data/portfolio.js` holds translated project card copy.
 - Only `/` and `/badges` have localized URLs; other paths are English-only.
 
 ### Contact form
 
-`src/components/ContactDialog.astro` validates name, email, and message in the browser, then submits the form directly to the existing upstream endpoint. There is no `/api/contact` proxy, so the upstream endpoint must accept requests from the deploying origin. The current endpoint expects the GitHub Pages origin.
+`src/components/ContactDialog.astro` validates name, email, and message in the browser, then POSTs them to the existing upstream endpoint with `fetch` so the visitor stays on the page and sees an inline success or error message. There is no `/api/contact` proxy, so the upstream endpoint must accept cross-origin requests from the deploying origin. The current endpoint expects the GitHub Pages origin.
 
 ## Deployment
 
 1. Run `npm run build`.
 2. Upload the contents of `dist/` to the static host.
-3. Confirm `SITE.url` in `src/content.ts` matches the final public URL.
+3. Confirm `SITE.url` in `src/content.js` matches the final public URL.
 
 No environment variables, build bindings, or server processes are required.

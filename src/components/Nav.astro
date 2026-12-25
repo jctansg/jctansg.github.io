@@ -9,9 +9,8 @@ import Squiggle from './Squiggle.astro'
 import ContactDialog from './ContactDialog.astro'
 import LangOptions from './LangOptions.astro'
 
-interface Props { lang?: string; pathname?: string }
 const { lang = 'en', pathname = '/' } = Astro.props
-const t = (key: string, vars?: Record<string, string | number>) => translate(lang as any, key, vars)
+const t = (key, vars) => translate(lang, key, vars)
 const current = LANGS.find((l) => l.code === lang) ?? LANGS[0]
 const onBadges = pathname === '/badges' || pathname.startsWith('/badges/')
 const badgeCount = getBadgeImages().length
@@ -126,7 +125,7 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
   import { push } from '../lib/toast'
   import { trapFocus } from '../lib/focusTrap'
 
-  async function copyLink(url: string) {
+  async function copyLink(url) {
     try {
       if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url); return }
     } catch { /* try legacy */ }
@@ -142,16 +141,16 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
     if (!ok) throw new Error('copy failed')
   }
 
-  document.querySelectorAll<HTMLElement>('[data-nav]').forEach((nav) => {
-    const langPanel = nav.querySelector<HTMLElement>('[data-lang-panel]')!
-    const langTrigger = nav.querySelector<HTMLButtonElement>('[data-lang-trigger]')!
-    const drawer = nav.querySelector<HTMLElement>('[data-drawer]')!
-    const drawerPanel = nav.querySelector<HTMLElement>('[data-drawer-panel]')!
-    const drawerOpen = nav.querySelector<HTMLButtonElement>('[data-drawer-open]')!
-    const drawerLang = nav.querySelector<HTMLElement>('[data-drawer-lang]')!
-    const drawerLangToggle = nav.querySelector<HTMLButtonElement>('[data-drawer-lang-toggle]')!
-    const contact = nav.querySelector<HTMLElement>('[data-modal="contact-dialog"]')!
-    let closeTrap: (() => void) | null = null
+  document.querySelectorAll('[data-nav]').forEach((nav) => {
+    const langPanel = nav.querySelector('[data-lang-panel]')
+    const langTrigger = nav.querySelector('[data-lang-trigger]')
+    const drawer = nav.querySelector('[data-drawer]')
+    const drawerPanel = nav.querySelector('[data-drawer-panel]')
+    const drawerOpen = nav.querySelector('[data-drawer-open]')
+    const drawerLang = nav.querySelector('[data-drawer-lang]')
+    const drawerLangToggle = nav.querySelector('[data-drawer-lang-toggle]')
+    const contact = nav.querySelector('[data-modal="contact-dialog"]')
+    let closeTrap = null
 
     const share = async () => {
       const url = window.location.href
@@ -160,7 +159,7 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
       }
       if (typeof navigator.share === 'function') {
         try { await navigator.share({ title: document.title, url }); return }
-        catch (err) { if ((err as DOMException)?.name === 'AbortError') return }
+        catch (err) { if (err?.name === 'AbortError') return }
       }
       await fallback()
     }
@@ -184,19 +183,19 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
       const open = langPanel.hidden
       langPanel.hidden = !open
       langTrigger.setAttribute('aria-expanded', String(open))
-      if (open) langPanel.querySelector<HTMLElement>('[role="option"][aria-selected="true"]')?.focus()
+      if (open) langPanel.querySelector('[role="option"][aria-selected="true"]')?.focus()
     })
-    nav.querySelector('[data-lang-close]')!.addEventListener('click', () => closeLang(true))
+    nav.querySelector('[data-lang-close]').addEventListener('click', () => closeLang(true))
     document.addEventListener('pointerdown', (e) => {
-      if (!langPanel.hidden && !nav.contains(e.target as Node)) closeLang()
+      if (!langPanel.hidden && !nav.contains(e.target)) closeLang()
     })
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !langPanel.hidden) { e.stopPropagation(); closeLang(true) }
     })
 
-    nav.querySelectorAll<HTMLButtonElement>('[data-lang-pick]').forEach((btn) => {
+    nav.querySelectorAll('[data-lang-pick]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const next = btn.dataset.langPick as any
+        const next = btn.dataset.langPick
         setLang(next)
         closeLang(true)
       })
@@ -216,9 +215,9 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
       closeTrap = trapFocus(drawerPanel, closeDrawer)
     })
     nav.querySelectorAll('[data-drawer-close]').forEach((el) => el.addEventListener('click', closeDrawer))
-    nav.querySelector('[data-drawer-backdrop]')!.addEventListener('click', closeDrawer)
-    nav.querySelector('[data-drawer-share]')!.addEventListener('click', () => { closeDrawer(); void share() })
-    nav.querySelector('[data-drawer-contact]')!.addEventListener('click', () => { closeDrawer(); openContact() })
+    nav.querySelector('[data-drawer-backdrop]').addEventListener('click', closeDrawer)
+    nav.querySelector('[data-drawer-share]').addEventListener('click', () => { closeDrawer(); void share() })
+    nav.querySelector('[data-drawer-contact]').addEventListener('click', () => { closeDrawer(); openContact() })
     drawerLangToggle.addEventListener('click', () => {
       drawerLang.hidden = !drawerLang.hidden
       drawerLangToggle.setAttribute('aria-expanded', String(!drawerLang.hidden))
@@ -227,7 +226,7 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
     nav.querySelectorAll('[data-nav-share]').forEach((el) => el.addEventListener('click', () => void share()))
     nav.querySelectorAll('[data-nav-contact]').forEach((el) => el.addEventListener('click', openContact))
     contact.querySelectorAll('[data-modal-close]').forEach((el) => el.addEventListener('click', closeContact))
-    contact.querySelector('[data-modal-backdrop]')!.addEventListener('click', closeContact)
+    contact.querySelector('[data-modal-backdrop]').addEventListener('click', closeContact)
 
     const mq = window.matchMedia('(min-width: 1024px)')
     mq.addEventListener('change', () => { if (mq.matches) closeDrawer(); else closeLang() })
@@ -235,9 +234,9 @@ const sq = 'absolute inset-x-1 -bottom-1 h-2 w-[calc(100%-0.5rem)] text-pink opa
     // Keep the language chrome reactive in place on English-only pages.
     import('../lib/i18n').then(({ subscribeLang }) => subscribeLang((l) => {
       const meta = LANGS.find((x) => x.code === l) ?? LANGS[0]
-      const label = nav.querySelector<HTMLElement>('[data-lang-current-label]')
+      const label = nav.querySelector('[data-lang-current-label]')
       if (label) label.textContent = meta.label
-      const short = nav.querySelector<HTMLElement>('[data-lang-short]')
+      const short = nav.querySelector('[data-lang-short]')
       if (short) short.textContent = meta.short
     }))
   })

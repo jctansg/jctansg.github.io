@@ -2,19 +2,9 @@ import { SITE } from '../content'
 import { LANGS, localizedPath } from './locales'
 import { absoluteUrl } from './seo'
 
-type SitemapAlternate = { hreflang: string; href: string }
-
-type SitemapEntry = {
-  loc: string
-  lastmod: string
-  changefreq?: string
-  priority?: string
-  alternates?: SitemapAlternate[]
-}
-
 const buildDate = () => new Date().toISOString().slice(0, 10)
 
-function xmlEscape(value: string): string {
+function xmlEscape(value) {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -23,7 +13,7 @@ function xmlEscape(value: string): string {
     .replace(/'/g, '&apos;')
 }
 
-function localizedAlternates(basePath: string): SitemapAlternate[] {
+function localizedAlternates(basePath) {
   return [
     ...LANGS.map((locale) => ({
       hreflang: locale.hreflang,
@@ -33,10 +23,7 @@ function localizedAlternates(basePath: string): SitemapAlternate[] {
   ]
 }
 
-function localizedEntries(
-  basePath: string,
-  options: { lastmod: string; changefreq: string; enPriority: string; otherPriority: string },
-): SitemapEntry[] {
+function localizedEntries(basePath, options) {
   const alternates = localizedAlternates(basePath)
   return LANGS.map((locale) => ({
     loc: absoluteUrl(localizedPath(basePath, locale.code)),
@@ -47,9 +34,9 @@ function localizedEntries(
   }))
 }
 
-export function buildPagesSitemap(): string {
+export function buildPagesSitemap() {
   const today = buildDate()
-  const entries: SitemapEntry[] = [
+  const entries = [
     ...localizedEntries('/', { lastmod: today, changefreq: 'monthly', enPriority: '1.0', otherPriority: '0.8' }),
     ...localizedEntries('/badges', { lastmod: today, changefreq: 'monthly', enPriority: '0.8', otherPriority: '0.6' }),
   ]
@@ -75,7 +62,7 @@ export function buildPagesSitemap(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${xml}\n</urlset>\n`
 }
 
-export function buildSitemapIndex(): string {
+export function buildSitemapIndex() {
   const today = buildDate()
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -89,6 +76,6 @@ export function buildSitemapIndex(): string {
   ].join('\n')
 }
 
-export function buildRobotsTxt(): string {
+export function buildRobotsTxt() {
   return ['User-agent: *', 'Allow: /', '', `Sitemap: ${SITE.url}/sitemap.xml`, ''].join('\n')
 }

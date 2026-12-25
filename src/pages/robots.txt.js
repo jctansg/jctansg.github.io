@@ -1,10 +1,8 @@
-import type { APIRoute } from 'astro'
-
 import { buildRobotsTxt } from '../lib/sitemap'
 
 export const prerender = true
 
-export const GET: APIRoute = () =>
+export const GET = () =>
   new Response(buildRobotsTxt(), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   })

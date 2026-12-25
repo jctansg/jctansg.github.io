@@ -1,17 +1,9 @@
-import type { Lang } from '../lib/locales'
-
 /*
   Localized search + social metadata for the two pages that have real
   translated URLs: the landing page and the sticker book. Everything else is
-  English-only and builds its metadata from src/content.ts.
+  English-only and builds its metadata from src/content.js.
 */
-export type SeoCopy = {
-  title: string
-  description: string
-  keywords: string
-}
-
-export const SEO_TEXT: Record<Lang, { home: SeoCopy; badges: SeoCopy }> = {
+export const SEO_TEXT = {
   en: {
     home: {
       title: 'JC Tan SG — AI tools, trainings & loud experiments',

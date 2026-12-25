@@ -3,9 +3,8 @@ import { translate } from '../lib/i18n'
 import Icon from './Icon.astro'
 import Container from './Container.astro'
 
-interface Props { lang?: string }
 const { lang = 'en' } = Astro.props
-const t = (key: string) => translate(lang as any, key)
+const t = (key) => translate(lang, key)
 ---
 <footer class="relative mt-24 overflow-hidden">
   <div class="footer-legal bg-night-2 py-6">

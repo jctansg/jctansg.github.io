@@ -1,26 +1,10 @@
 /*
   Portfolio data generated from gitprojects/jctansg.github.io/index.html and i18n.js.
   Card copy in every language lives in PORTFOLIO_TEXT below; category titles and
-  interface chrome are translated in src/lib/i18n.ts.
+  interface chrome are translated in src/lib/i18n.js.
 */
 
-export type CategoryId = 'ai' | 'qr' | 'singapore' | 'pdf' | 'image' | 'text' | 'cybergames' | 'others'
-
-export type Category = {
-  id: CategoryId
-  tone: 'yellow' | 'cyan' | 'pink' | 'violet' | 'line'
-  projects: Project[]
-}
-
-export type Project = {
-  id: string
-  key: string
-  href: string
-  icon: string
-  category: CategoryId
-}
-
-const RAW_PROJECTS: (Project & { titleKey: string; descKey: string; tagKey: string })[] = [
+const RAW_PROJECTS = [
   {
     "id": "agony-ai",
     "key": "agony",
@@ -322,6 +306,26 @@ const RAW_PROJECTS: (Project & { titleKey: string; descKey: string; tagKey: stri
     "tagKey": "card.gin-ai.tag"
   },
   {
+    "id": "hunch-ai",
+    "key": "hunch",
+    "href": "hunch-ai/",
+    "icon": "/projects/hunch-ai.svg",
+    "category": "ai",
+    "titleKey": "card.hunch.title",
+    "descKey": "card.hunch.desc",
+    "tagKey": "card.hunch.tag"
+  },
+  {
+    "id": "ballpark-ai",
+    "key": "ballpark",
+    "href": "ballpark-ai/",
+    "icon": "/projects/ballpark-ai.svg",
+    "category": "ai",
+    "titleKey": "card.ballpark.title",
+    "descKey": "card.ballpark.desc",
+    "tagKey": "card.ballpark.tag"
+  },
+  {
     "id": "coderead",
     "key": "coderead",
     "href": "coderead/",
@@ -483,9 +487,9 @@ const RAW_PROJECTS: (Project & { titleKey: string; descKey: string; tagKey: stri
   }
 ]
 
-export const PROJECTS: Project[] = RAW_PROJECTS.map(({ id, key, href, icon, category }) => ({ id, key, href, icon, category }))
+export const PROJECTS = RAW_PROJECTS.map(({ id, key, href, icon, category }) => ({ id, key, href, icon, category }))
 
-export const CATEGORIES: Category[] = [
+export const CATEGORIES = [
   {
     "id": "ai",
     "tone": "violet"
@@ -521,11 +525,11 @@ export const CATEGORIES: Category[] = [
 ].map((c) => ({
   ...c,
   projects: PROJECTS.filter((p) => p.category === c.id),
-})) as Category[]
+}))
 
 export const PORTFOLIO_COUNT = PROJECTS.length
 
-export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
+export const PORTFOLIO_TEXT = {
   "en": {
     "proj.ai.sub": "— AI-powered creative tools & games",
     "proj.qr.sub": "— scan & read QR codes",
@@ -625,6 +629,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Gin Rummy against a built-in AI — draw, discard, knock at ten deadwood or less, then lay off and undercut. First to 100 wins.",
     "card.gin-ai.tag": "AI Game",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Twenty questions, one secret a day — ask yes/no questions from 54 chips and guess the thing in 20 turns. Connect your own AI for a fresh secret on every retry.",
+    "card.hunch.tag": "AI Game",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Five quick comparisons a day — drag the bar to say how many times bigger one thing is than another, then see the answer and how everyone else guessed. Connect your own AI for fresh questions.",
+    "card.ballpark.tag": "AI Game",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "QR & barcode reader for camera, photos and files. Decodes links, JSON, Wi-Fi, contacts and payments — with a private scan history.",
     "card.coderead.tag": "Reader",
@@ -774,6 +784,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "金拉米（Gin Rummy）——对阵内置 AI 的十张牌金拉米。抽牌、弃牌，死牌十点或以下即可敲牌，之后贴牌与反敲；先到 100 分获胜。",
     "card.gin-ai.tag": "AI 游戏",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "二十问，每天一个秘密——用 54 个是非问题按钮在 20 回合内找出答案。连接你自己的 AI，每次重玩都会生成全新秘密。",
+    "card.hunch.tag": "AI 游戏",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "每天五道快速比较题——拖动条形说出一个事物比另一个大多少倍，然后看正确答案和大家怎么猜。连接你自己的 AI，每组都能生成全新题目。",
+    "card.ballpark.tag": "AI 游戏",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "适用于摄像头、照片和文件的二维码与条码读取器。解码链接、JSON、Wi-Fi、联系人和支付信息——并带有私密的扫描历史。",
     "card.coderead.tag": "读取",
@@ -923,6 +939,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "जिन रमी — बिल्ट-इन AI के साथ दस-कार्ड जिन। कार्ड लें, छोड़ें, दस या कम डेडवुड पर नॉक करें, फिर ले-ऑफ़ और अंडरकट; पहले 100 तक पहुँचने वाला जीते।",
     "card.gin-ai.tag": "AI गेम",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "बीस सवाल, रोज़ एक राज़ — 54 सवाल बटनों से हाँ/नहीं पूछिए और 20 बारी में चीज़ पहचानिए। हर दोबारा खेलने पर नया राज़ पाने के लिए अपना AI जोड़िए।",
+    "card.hunch.tag": "AI गेम",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "रोज़ पाँच तेज़ तुलनाएँ — बार खींचकर बताइए कि एक चीज़ दूसरी से कितने गुना बड़ी है, फिर सही जवाब और सबके अनुमान देखिए। नए सवालों के लिए अपना AI जोड़िए।",
+    "card.ballpark.tag": "AI गेम",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "कैमरा, फ़ोटो और फ़ाइलों के लिए QR और बारकोड रीडर। लिंक, JSON, Wi-Fi, संपर्क और भुगतान डिकोड करता है — निजी स्कैन इतिहास के साथ।",
     "card.coderead.tag": "रीडर",
@@ -1072,6 +1094,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Gin Rummy contra una IA integrada: roba, descarta y llama con diez de madera muerta o menos; luego arrastre y contra-llamada. Gana el primero en llegar a 100.",
     "card.gin-ai.tag": "Juego IA",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Veinte preguntas, un secreto al día: haz preguntas de sí o no con 54 opciones y adivina la cosa en 20 turnos. Conecta tu propia IA para un secreto nuevo en cada reintento.",
+    "card.hunch.tag": "Juego IA",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Cinco comparaciones rápidas al día: arrastra la barra para decir cuántas veces más grande es una cosa que otra, luego mira la respuesta y lo que adivinaron los demás. Conecta tu propia IA para preguntas nuevas.",
+    "card.ballpark.tag": "Juego IA",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "Lector de QR y códigos de barras para cámara, fotos y archivos. Decodifica enlaces, JSON, Wi-Fi, contactos y pagos — con historial de escaneo privado.",
     "card.coderead.tag": "Lector",
@@ -1221,6 +1249,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Gin Rummy contre une IA intégrée : piochez, défaussez, frappez à dix points de bois mort ou moins, puis pose et contre-attaque. Premier à 100.",
     "card.gin-ai.tag": "Jeu IA",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Vingt questions, un secret par jour : posez des questions par oui ou non parmi 54 propositions et devinez la chose en 20 tours. Connectez votre IA pour un nouveau secret à chaque nouvelle partie.",
+    "card.hunch.tag": "Jeu IA",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Cinq comparaisons rapides par jour : faites glisser la barre pour dire combien de fois une chose est plus grande qu’une autre, puis voyez la réponse et les estimations des autres. Connectez votre IA pour de nouvelles questions.",
+    "card.ballpark.tag": "Jeu IA",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "Lecteur QR et codes-barres pour caméra, photos et fichiers. Décode liens, JSON, Wi-Fi, contacts et paiements — avec un historique de scan privé.",
     "card.coderead.tag": "Lecteur",
@@ -1370,6 +1404,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Gin Rummy melawan AI bawaan — ambil, buang, ketuk saat deadwood sepuluh atau kurang, lalu pasang kartu dan undercut. Pertama ke 100 menang.",
     "card.gin-ai.tag": "Game AI",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Dua puluh pertanyaan, satu rahasia setiap hari — ajukan pertanyaan ya/tidak dari 54 pilihan dan tebak bendanya dalam 20 giliran. Hubungkan AI Anda untuk rahasia baru setiap kali main lagi.",
+    "card.hunch.tag": "Game AI",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Lima perbandingan cepat setiap hari — geser batang untuk menyebut berapa kali satu benda lebih besar dari yang lain, lalu lihat jawaban dan tebakan semua orang. Hubungkan AI Anda untuk soal baru.",
+    "card.ballpark.tag": "Game AI",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "Pembaca QR & barcode untuk kamera, foto, dan file. Mendekode tautan, JSON, Wi-Fi, kontak, dan pembayaran — dengan riwayat pindai privat.",
     "card.coderead.tag": "Pembaca",
@@ -1519,6 +1559,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Gin Rummy contra uma IA integrada: compre, descarte, bata com dez pontos mortos ou menos, depois lay-off e undercut. Vence quem chegar a 100.",
     "card.gin-ai.tag": "Jogo IA",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Vinte perguntas, um segredo por dia — faça perguntas de sim ou não entre 54 opções e adivinhe a coisa em 20 jogadas. Conecte sua própria IA para um segredo novo a cada nova rodada.",
+    "card.hunch.tag": "Jogo IA",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Cinco comparações rápidas por dia — arraste a barra para dizer quantas vezes uma coisa é maior que outra, depois veja a resposta e os palpites de todos. Conecte sua própria IA para perguntas novas.",
+    "card.ballpark.tag": "Jogo IA",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "Leitor de QR e código de barras para câmera, fotos e arquivos. Decodifica links, JSON, Wi-Fi, contatos e pagamentos — com histórico de leituras privado.",
     "card.coderead.tag": "Leitor",
@@ -1668,6 +1714,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Джин-рамми против встроенного ИИ: берите, сбрасывайте, стучите при десяти очках мёртвых карт или меньше, затем доклад и перебивание. Побеждает первый до 100.",
     "card.gin-ai.tag": "Игра с ИИ",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Двадцать вопросов, одна загадка в день — задавайте вопросы «да/нет» из 54 вариантов и угадайте вещь за 20 ходов. Подключите свой ИИ, чтобы получать новую загадку при каждой попытке.",
+    "card.hunch.tag": "Игра с ИИ",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Пять быстрых сравнений в день — потяните планку и покажите, во сколько раз один предмет больше другого, затем посмотрите ответ и догадки других. Подключите свой ИИ для новых вопросов.",
+    "card.ballpark.tag": "Игра с ИИ",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "Сканер QR-кодов и штрихкодов для камеры, фото и файлов. Расшифровывает ссылки, JSON, Wi-Fi, контакты и платежи — с приватной историей сканирований.",
     "card.coderead.tag": "Считыватель",
@@ -1817,6 +1869,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "جين رامي ضد ذكاء اصطناعي مدمج: اسحب وتخلّص، واطرق عند عشر نقاط ميتة أو أقل، ثم الإضافة والتفوّق. أول من يصل إلى 100 يفوز.",
     "card.gin-ai.tag": "لعبة ذكاء اصطناعي",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "عشرون سؤالاً وسرّ واحد كل يوم — اسأل أسئلة نعم أو لا من 54 سؤالاً وخمّن الشيء خلال 20 محاولة. اربط ذكاءك الاصطناعي لتحصل على سرّ جديد في كل إعادة.",
+    "card.hunch.tag": "لعبة ذكاء اصطناعي",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "خمس مقارنات سريعة يوميًا — اسحب الشريط لتقول كم مرة يكون شيء أكبر من آخر، ثم شاهد الإجابة وتخمينات الجميع. اربط ذكاءك الاصطناعي لأسئلة جديدة.",
+    "card.ballpark.tag": "لعبة ذكاء اصطناعي",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "قارئ QR والباركود للكاميرا والصور والملفات. يفك روابط وJSON وWi-Fi وجهات الاتصال والمدفوعات — مع سجل مسح خاص.",
     "card.coderead.tag": "قارئ",
@@ -1966,6 +2024,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "内蔵 AI と遊ぶジン・ラミー。引いて捨て、デッドウッドが 10 以下ならノック。レイオフとアンダーカットを経て、100 点先取で勝利。",
     "card.gin-ai.tag": "AI ゲーム",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "20の質問、1日1つの秘密——54個の質問チップからはい・いいえで聞き、20ターン以内にものを当てます。自分のAIをつなげば、再挑戦のたびに新しい秘密が届きます。",
+    "card.hunch.tag": "AI ゲーム",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "1日5問のすばやい比較クイズ——バーをドラッグして片方がもう片方の何倍大きいかを答え、正解とみんなの予想を見ましょう。自分のAIをつなげば新しい問題を生成します。",
+    "card.ballpark.tag": "AI ゲーム",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "カメラ・写真・ファイル対応のQR＆バーコードリーダー。リンク、JSON、Wi-Fi、連絡先、決済をデコード — プライベートなスキャン履歴付き。",
     "card.coderead.tag": "リーダー",
@@ -2115,6 +2179,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "내장 AI와 즐기는 진 러미. 뽑고 버리며 데드우드 10 이하에서 노크하고, 레이오프와 언더컷을 거쳐 100점을 먼저 채우면 승리.",
     "card.gin-ai.tag": "AI 게임",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "스무 개의 질문, 하루 한 가지 비밀 — 54개의 질문 칩으로 예/아니요를 묻고 20턴 안에 물건을 맞혀 보세요. 내 AI를 연결하면 다시 할 때마다 새 비밀이 나옵니다.",
+    "card.hunch.tag": "AI 게임",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "하루 다섯 개의 빠른 비교 문제 — 막대를 끌어 한 사물이 다른 사물보다 몇 배 큰지 말하고, 정답과 모두의 추측을 확인하세요. 내 AI를 연결하면 새 문제가 나옵니다.",
+    "card.ballpark.tag": "AI 게임",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "카메라, 사진, 파일용 QR & 바코드 리더. 링크, JSON, Wi-Fi, 연락처, 결제를 디코딩 — 비공개 스캔 기록 포함.",
     "card.coderead.tag": "리더",
@@ -2264,6 +2334,12 @@ export const PORTFOLIO_TEXT: Record<string, Record<string, string>> = {
     "card.gin-ai.title": "Gin AI",
     "card.gin-ai.desc": "Gin Rummy đấu với AI tích hợp — rút, bỏ bài, gõ khi điểm chết từ mười trở xuống, rồi xếp thêm và undercut. Ai tới 100 trước sẽ thắng.",
     "card.gin-ai.tag": "Trò chơi AI",
+    "card.hunch.title": "Hunch AI",
+    "card.hunch.desc": "Hai mươi câu hỏi, mỗi ngày một điều bí mật — đặt câu hỏi có/không từ 54 gợi ý và đoán đồ vật trong 20 lượt. Kết nối AI của bạn để có bí mật mới mỗi lần chơi lại.",
+    "card.hunch.tag": "Trò chơi AI",
+    "card.ballpark.title": "Ballpark AI",
+    "card.ballpark.desc": "Năm phép so sánh nhanh mỗi ngày — kéo thanh để nói một thứ lớn gấp bao nhiêu lần thứ khác, rồi xem đáp án và cách mọi người đoán. Kết nối AI của bạn để có câu hỏi mới.",
+    "card.ballpark.tag": "Trò chơi AI",
     "card.coderead.title": "CodeRead",
     "card.coderead.desc": "Trình đọc QR & mã vạch cho camera, ảnh và tệp. Giải mã liên kết, JSON, Wi-Fi, danh bạ và thanh toán — kèm lịch sử quét riêng tư.",
     "card.coderead.tag": "Trình đọc",

@@ -1,5 +1,5 @@
 ---
-import { translate, getLang, type Lang } from '../lib/i18n'
+import { translate, getLang } from '../lib/i18n'
 import Annotation from '../components/Annotation.astro'
 import Container from '../components/Container.astro'
 import Jungle from '../components/Jungle.astro'
@@ -7,9 +7,8 @@ import Portfolio from '../components/Portfolio.astro'
 import Shell from '../components/Shell.astro'
 import TornPortrait from '../components/TornPortrait.astro'
 
-interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props
-const t = (key: string) => translate(lang, key)
+const t = (key) => translate(lang, key)
 const pathname = Astro.url.pathname
 ---
 <Shell lang={lang} pathname={pathname}>

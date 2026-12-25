@@ -6,9 +6,8 @@ import TextField from './TextField.astro'
 import TextAreaField from './TextAreaField.astro'
 import Button from './Button.astro'
 
-interface Props { id?: string; lang?: string }
 const { id = 'contact-dialog', lang = 'en' } = Astro.props
-const tr = (key: string) => translate(lang as any, key)
+const tr = (key) => translate(lang, key)
 const CONTACT_ENDPOINT = 'https://jctansg.alwaysdata.net/contact/'
 ---
 <Modal id={id} title={tr('contact.title')}>
@@ -18,9 +17,10 @@ const CONTACT_ENDPOINT = 'https://jctansg.alwaysdata.net/contact/'
     <TextAreaField id="contact-message" label={tr('contact.message')} name="message" rows={5} minlength={10} maxlength={5000} error="" />
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden class="sr-only" />
     <p role="alert" class="text-[15px] font-semibold text-danger" data-contact-error hidden data-i18n="contact.error">{tr('contact.error')}</p>
+    <p role="status" class="text-[15px] font-semibold text-success" data-contact-success hidden data-i18n="contact.success">{tr('contact.success')}</p>
     <div class="flex flex-wrap justify-end gap-3">
       <Button variant="ghost" data-modal-close data-i18n="nav.close">{tr('nav.close')}</Button>
-      <Button type="submit" data-i18n="contact.send">{tr('contact.send')}</Button>
+      <Button type="submit" data-contact-submit data-i18n="contact.send">{tr('contact.send')}</Button>
     </div>
   </form>
 </Modal>
@@ -29,11 +29,16 @@ const CONTACT_ENDPOINT = 'https://jctansg.alwaysdata.net/contact/'
   import { EMAIL_RE } from '../shared/validation'
   import { translate, getLang } from '../lib/i18n'
 
-  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
-    const field = (name: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)!
-    const setErr = (name: string, msg: string) => {
+  document.querySelectorAll('[data-contact-form]').forEach((form) => {
+    const field = (name) => form.querySelector(`[name="${name}"]`)
+    const errorEl = form.querySelector('[data-contact-error]')
+    const successEl = form.querySelector('[data-contact-success]')
+    const submitBtn = form.querySelector('[data-contact-submit]')
+    let sending = false
+
+    const setErr = (name, msg) => {
       const input = field(name)
-      const err = document.getElementById(`${input.id}-err`) as HTMLElement | null
+      const err = document.getElementById(`${input.id}-err`)
       if (err) {
         err.textContent = msg
         err.hidden = !msg
@@ -41,14 +46,20 @@ const CONTACT_ENDPOINT = 'https://jctansg.alwaysdata.net/contact/'
       input.setAttribute('aria-invalid', msg ? 'true' : 'false')
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
+      // Keep the visitor on the page: validate locally, then POST with fetch
+      // instead of letting the browser navigate to the JSON endpoint. The
+      // upstream endpoint allows CORS from this origin (README).
       e.preventDefault()
+      if (sending) return
       const lang = getLang()
-      const t = (k: string) => translate(lang, k)
+      const t = (k) => translate(lang, k)
       const name = field('name').value.trim()
       const email = field('email').value.trim()
       const message = field('message').value.trim()
-      const next: Record<string, string> = {}
+      errorEl.hidden = true
+      successEl.hidden = true
+      const next = {}
       if (!name) next.name = t('contact.errName')
       if (!EMAIL_RE.test(email)) next.email = t('contact.errEmail')
       if (message.length < 10) next.message = t('contact.errMessage')
@@ -60,7 +71,37 @@ const CONTACT_ENDPOINT = 'https://jctansg.alwaysdata.net/contact/'
         field(first).focus()
         return
       }
-      form.submit()
+
+      sending = true
+      submitBtn.disabled = true
+      submitBtn.setAttribute('aria-busy', 'true')
+      try {
+        // FormData includes the hidden honeypot field the Worker checks.
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString(),
+        })
+        let data = null
+        try {
+          data = await res.json()
+        } catch {
+          /* non-JSON error page: treated as a failure below */
+        }
+        if (!res.ok || !data?.ok) throw new Error('contact request failed')
+        form.reset()
+        setErr('name', '')
+        setErr('email', '')
+        setErr('message', '')
+        successEl.hidden = false
+      } catch {
+        errorEl.textContent = translate(getLang(), 'contact.error')
+        errorEl.hidden = false
+      } finally {
+        sending = false
+        submitBtn.disabled = false
+        submitBtn.removeAttribute('aria-busy')
+      }
     })
   })
 </script>

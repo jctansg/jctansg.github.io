@@ -1,28 +1,10 @@
 ---
 import { cx } from '../lib/cx'
 import Icon from './Icon.astro'
-import type { Force } from '../lib/buttonStyles'
 
 const control =
   'h-13 w-full rounded-[var(--radius-control)] border-2 bg-night-deep px-4 text-[17px] text-paper placeholder:text-faint transition-[border-color,box-shadow] duration-150 focus:outline-none focus-visible:outline-none focus:border-cyan focus:shadow-[4px_4px_0_var(--color-cyan)] data-[force=focus]:border-cyan data-[force=focus]:shadow-[4px_4px_0_var(--color-cyan)] hover:border-line-strong data-[force=hover]:border-line-strong disabled:opacity-45'
 
-interface Props {
-  label: string
-  id?: string
-  hint?: string
-  error?: string
-  force?: Force
-  class?: string
-  name?: string
-  type?: string
-  value?: string
-  autocomplete?: string
-  placeholder?: string
-  maxlength?: number
-  inputmode?: string
-  icon?: string
-  [key: string]: any
-}
 const { label, id, hint, error, force, class: className, icon, ...rest } = Astro.props
 const fid = id ?? `f-${Math.random().toString(36).slice(2, 9)}`
 const desc = [hint && `${fid}-hint`, error && `${fid}-err`].filter(Boolean).join(' ') || undefined

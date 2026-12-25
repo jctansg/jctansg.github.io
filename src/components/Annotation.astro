@@ -1,7 +1,6 @@
 ---
 import { cx } from '../lib/cx'
 import Arrow from './Arrow.astro'
-interface Props { class?: string; arrow?: 'before' | 'after'; arrowClass?: string; bend?: 1 | -1; tone?: 'paper' | 'cyan' | 'yellow' | 'pink' }
 const { class: className, arrow, arrowClass, bend = 1, tone = 'paper' } = Astro.props
 const color = { paper: 'text-paper', cyan: 'text-cyan', yellow: 'text-yellow', pink: 'text-pink-ink' }[tone]
 ---

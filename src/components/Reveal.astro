@@ -1,6 +1,5 @@
 ---
 import { cx } from '../lib/cx'
-interface Props { delay?: number; class?: string }
 const { delay = 0, class: className } = Astro.props
 ---
 <div class={cx('reveal', className)} data-reveal data-reveal-delay={delay}>

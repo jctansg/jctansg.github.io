@@ -1,22 +1,8 @@
 ---
 import Icon from './Icon.astro'
-import { buttonClass, type ButtonVariant, type ButtonSize, type Force } from '../lib/buttonStyles'
+import { buttonClass } from '../lib/buttonStyles'
 import { href } from '../lib/i18n'
 
-interface Props {
-  variant?: ButtonVariant
-  size?: ButtonSize
-  loading?: boolean
-  icon?: string
-  iconRight?: string
-  force?: Force
-  to?: string
-  href?: string
-  class?: string
-  disabled?: boolean
-  type?: 'button' | 'submit'
-  [key: string]: any
-}
 const { variant, size, loading = false, icon, iconRight, force, to, href: external, class: className, disabled, type = 'button', ...rest } = Astro.props
 const cls = buttonClass(variant, size, className)
 const Tag = to || external ? 'a' : 'button'

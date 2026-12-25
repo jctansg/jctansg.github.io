@@ -2,7 +2,6 @@
 import { SITE } from '../content'
 import { cx } from '../lib/cx'
 import { href } from '../lib/i18n'
-interface Props { class?: string; size?: 'md' | 'lg' }
 const { class: className, size = 'md' } = Astro.props
 ---
 <a href={href('/')} data-i18n-href="/" aria-label={`${SITE.name}, home`} class={cx('group inline-flex min-h-12 items-center rounded-[12px] px-1', className)}>

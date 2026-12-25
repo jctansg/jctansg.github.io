@@ -2,15 +2,6 @@
 import { ICONS } from '../lib/icons'
 
 /* A Lucide icon rendered as inline SVG — no icon runtime needed in the browser. */
-interface Props {
-  name: keyof typeof ICONS | string
-  class?: string
-  size?: number | string
-  strokeWidth?: number
-  fill?: string
-  ariaHidden?: boolean
-  ariaLabel?: string
-}
 const { name, class: className, size = 24, strokeWidth = 2, fill = 'none', ariaHidden = true, ariaLabel } = Astro.props
 const body = ICONS[name] ?? ''
 ---

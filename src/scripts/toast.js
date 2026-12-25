@@ -1,8 +1,8 @@
-import { subscribe, dismiss, type Toast } from '../lib/toast'
+import { subscribe, dismiss } from '../lib/toast'
 
-const host = document.querySelector<HTMLElement>('[data-toast-host]')
+const host = document.querySelector('[data-toast-host]')
 if (host) {
-  subscribe((toasts: Toast[]) => {
+  subscribe((toasts) => {
     host.innerHTML = ''
     for (const t of toasts) {
       const wrap = document.createElement('div')
@@ -13,8 +13,8 @@ if (host) {
           <span></span>
           <button type="button" data-toast-dismiss class="inline-flex size-10 items-center justify-center rounded-[12px] hover:bg-night/10" aria-label="Dismiss"><svg aria-hidden="true" class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
         </div>`
-      wrap.querySelector('span')!.textContent = t.message
-      wrap.querySelector('[data-toast-dismiss]')!.addEventListener('click', () => dismiss(t.id))
+      wrap.querySelector('span').textContent = t.message
+      wrap.querySelector('[data-toast-dismiss]').addEventListener('click', () => dismiss(t.id))
       host.appendChild(wrap)
     }
   })

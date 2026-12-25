@@ -15,7 +15,7 @@ export const SITE = {
 }
 
 export const NOT_FOUND = {
-  title: 'Barry ate this page.',
+  title: 'Merlion ate this page.',
   body: 'Or it never existed. Here is a way back.',
   home: 'Take me home',
 }

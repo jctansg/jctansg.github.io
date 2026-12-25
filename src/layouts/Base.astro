@@ -1,11 +1,7 @@
 ---
 import '../styles/global.css'
 import { parseLocalizedPathname } from '../lib/locales'
-import { buildSeo, type SeoOverride } from '../lib/seo'
-
-interface Props {
-  seo?: SeoOverride
-}
+import { buildSeo } from '../lib/seo'
 
 const { seo: override } = Astro.props
 const { lang, basePath } = parseLocalizedPathname(Astro.url.pathname)
@@ -62,8 +58,8 @@ const jsonLd = seo.jsonLd ? JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c') 
     <slot />
     <div class="pointer-events-none fixed inset-x-3 bottom-3 z-[90] flex flex-col items-center gap-2 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:items-end" role="status" aria-live="polite" data-toast-host></div>
     <script>
-      import '../scripts/main.ts'
-      import '../scripts/toast.ts'
+      import '../scripts/main.js'
+      import '../scripts/toast.js'
     </script>
   </body>
 </html>

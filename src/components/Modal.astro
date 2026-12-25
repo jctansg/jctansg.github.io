@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro'
-interface Props { title: string; id?: string }
 const { title, id } = Astro.props
 const modalId = id ?? `modal-${Math.random().toString(36).slice(2, 9)}`
 const titleId = `${modalId}-title`

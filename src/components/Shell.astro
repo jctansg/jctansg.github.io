@@ -3,9 +3,8 @@ import { translate, getLang } from '../lib/i18n'
 import Footer from './Footer.astro'
 import Nav from './Nav.astro'
 
-interface Props { lang?: string; pathname?: string }
 const { lang = 'en', pathname = '/' } = Astro.props
-const t = (key: string) => translate(lang as any, key)
+const t = (key) => translate(lang, key)
 ---
 <a href="#main" class="sr-only z-[100] rounded-[10px] bg-yellow px-4 py-2 font-bold text-night focus:not-sr-only focus:fixed focus:top-3 focus:left-3" data-i18n="skip">{t('skip')}</a>
 <Nav lang={lang} pathname={pathname} />

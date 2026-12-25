@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
-import { PREFIXED_LOCALES, type Lang } from '../../lib/locales'
+import { PREFIXED_LOCALES } from '../../lib/locales'
 import Home from '../../pageComponents/Home.astro'
 
 export function getStaticPaths() {
@@ -8,10 +8,6 @@ export function getStaticPaths() {
     params: { locale: locale.prefix },
     props: { lang: locale.code },
   }))
-}
-
-interface Props {
-  lang: Lang
 }
 
 const { lang } = Astro.props

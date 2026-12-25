@@ -2,9 +2,8 @@
 import { LANGS, translate } from '../lib/i18n'
 import Icon from './Icon.astro'
 import { cx } from '../lib/cx'
-interface Props { lang: string; class?: string; autofocus?: boolean }
 const { lang, class: className, autofocus } = Astro.props
-const aria = translate(lang as any, 'nav.langAria')
+const aria = translate(lang, 'nav.langAria')
 ---
 <div role="listbox" aria-label={aria} data-lang-options tabindex={autofocus ? -1 : undefined} class={cx('min-h-0', className)}>
   {LANGS.map((l) => {

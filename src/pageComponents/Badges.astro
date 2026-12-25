@@ -1,16 +1,15 @@
 ---
 import { CERTIFICATES } from '../data/certificates'
 import { getBadgeImages } from '../lib/badges'
-import { translate, type Lang } from '../lib/i18n'
+import { translate } from '../lib/i18n'
 import Chip from '../components/Chip.astro'
 import Container from '../components/Container.astro'
 import Reveal from '../components/Reveal.astro'
 import SectionHeading from '../components/SectionHeading.astro'
 import Shell from '../components/Shell.astro'
 
-interface Props { lang?: Lang }
 const { lang = 'en' } = Astro.props
-const t = (key: string, vars?: Record<string, string | number>) => translate(lang, key, vars)
+const t = (key, vars) => translate(lang, key, vars)
 const badges = getBadgeImages()
 ---
 <Shell lang={lang} pathname={Astro.url.pathname}>
@@ -68,10 +67,10 @@ const badges = getBadgeImages()
 </Shell>
 
 <script>
-  const root = document.querySelector<HTMLElement>('[data-badges-filters]')
+  const root = document.querySelector('[data-badges-filters]')
   if (root) {
-    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'))
-    const lists = Array.from(document.querySelectorAll<HTMLElement>('[data-badges-view]'))
+    const chips = Array.from(root.querySelectorAll('[data-filter]'))
+    const lists = Array.from(document.querySelectorAll('[data-badges-view]'))
     chips.forEach((chip) => chip.addEventListener('click', () => {
       const view = chip.dataset.filter
       chips.forEach((c) => {

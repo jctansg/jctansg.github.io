@@ -5,7 +5,7 @@
 */
 import { NOT_FOUND, SITE } from '../content'
 import { CERTIFICATES } from '../data/certificates'
-import { PORTFOLIO_TEXT, PROJECTS, type Project } from '../data/portfolio'
+import { PORTFOLIO_TEXT, PROJECTS } from '../data/portfolio'
 import { SEO_TEXT } from '../data/seo'
 import { getBadgeImages } from './badges'
 import {
@@ -14,55 +14,7 @@ import {
   localeOf,
   localizedPath,
   normalizePath,
-  type Lang,
-  type Locale,
 } from './locales'
-
-export type JsonLdNode = Record<string, unknown>
-
-export type JsonLdGraph = {
-  '@context': 'https://schema.org'
-  '@graph': JsonLdNode[]
-}
-
-export type SeoAlternate = { hreflang: string; href: string }
-
-export type SeoImageMeta = {
-  url: string
-  width: number
-  height: number
-  type: string
-  alt: string
-}
-
-export type SeoOverride = {
-  title?: string
-  description?: string
-  keywords?: string
-  robots?: string
-  image?: string
-  imageAlt?: string
-  jsonLd?: JsonLdGraph
-}
-
-export type Seo = {
-  lang: Lang
-  htmlLang: string
-  dir: Locale['dir']
-  title: string
-  description: string
-  keywords: string
-  author: string
-  robots: string
-  canonical?: string
-  alternates: SeoAlternate[]
-  type: 'website'
-  siteName: string
-  ogLocale: string
-  ogLocaleAlternates: string[]
-  image: SeoImageMeta
-  jsonLd?: JsonLdGraph
-}
 
 /* The project microsites and the card links live on the GitHub Pages origin. */
 const PROJECT_ORIGIN = 'https://jctansg.github.io'
@@ -70,24 +22,18 @@ const DEFAULT_IMAGE = '/og-image.png'
 const ROBOTS_INDEX = 'index, follow'
 const ROBOTS_NOINDEX = 'noindex, follow'
 
-export function absoluteUrl(path: string): string {
+export function absoluteUrl(path) {
   const clean = normalizePath(path)
   return `${SITE.url}${clean === '/' ? '/' : clean}`
 }
 
-const siteHomeUrl = (lang: Lang) => absoluteUrl(localizedPath('/', lang))
+const siteHomeUrl = (lang) => absoluteUrl(localizedPath('/', lang))
 
 /* ------------------------------------------------------------- JSON-LD data */
 
-const copy = (lang: Lang, key: string): string => PORTFOLIO_TEXT[lang]?.[key] ?? PORTFOLIO_TEXT.en[key] ?? key
+const copy = (lang, key) => PORTFOLIO_TEXT[lang]?.[key] ?? PORTFOLIO_TEXT.en[key] ?? key
 
-type ProjectSchema = {
-  type: 'WebApplication' | 'VideoGame'
-  category?: string
-  genre?: string
-}
-
-const CATEGORY_SCHEMA: Record<Project['category'], ProjectSchema> = {
+const CATEGORY_SCHEMA = {
   ai: { type: 'WebApplication', category: 'UtilitiesApplication' },
   qr: { type: 'WebApplication', category: 'UtilitiesApplication' },
   singapore: { type: 'WebApplication', category: 'UtilitiesApplication' },
@@ -99,7 +45,7 @@ const CATEGORY_SCHEMA: Record<Project['category'], ProjectSchema> = {
 }
 
 /* Exact schema.org types for each live project, matching the project pages. */
-const PROJECT_SCHEMA: Record<string, ProjectSchema> = {
+const PROJECT_SCHEMA = {
   'agony-ai': { type: 'WebApplication', category: 'LifestyleApplication' },
   'fixie-ai': { type: 'WebApplication', category: 'UtilitiesApplication' },
   'gamebook-ai': { type: 'WebApplication', category: 'MultimediaApplication' },
@@ -137,11 +83,11 @@ const PROJECT_SCHEMA: Record<string, ProjectSchema> = {
   'network-defense': { type: 'VideoGame', category: 'GameApplication', genre: 'Tower Defense' },
 }
 
-function projectSchema(project: Project): ProjectSchema {
+function projectSchema(project) {
   return PROJECT_SCHEMA[project.id] ?? CATEGORY_SCHEMA[project.category]
 }
 
-function websiteNode(lang: Lang, description: string): JsonLdNode {
+function websiteNode(lang, description) {
   const url = siteHomeUrl(lang)
   return {
     '@type': 'WebSite',
@@ -155,7 +101,7 @@ function websiteNode(lang: Lang, description: string): JsonLdNode {
   }
 }
 
-function projectListNode(lang: Lang): JsonLdNode {
+function projectListNode(lang) {
   return {
     '@type': 'ItemList',
     '@id': `${siteHomeUrl(lang)}#projects`,
@@ -163,7 +109,7 @@ function projectListNode(lang: Lang): JsonLdNode {
     numberOfItems: PROJECTS.length,
     itemListElement: PROJECTS.map((project, index) => {
       const schema = projectSchema(project)
-      const item: JsonLdNode = {
+      const item = {
         '@type': schema.type,
         name: copy(lang, `card.${project.key}.title`),
         url: `${PROJECT_ORIGIN}/${project.href}`,
@@ -177,8 +123,8 @@ function projectListNode(lang: Lang): JsonLdNode {
   }
 }
 
-function badgesPageNode(lang: Lang, canonical: string, title: string, description: string): JsonLdNode {
-  const items: JsonLdNode[] = [
+function badgesPageNode(lang, canonical, title, description) {
+  const items = [
     ...CERTIFICATES.map((certificate, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -219,15 +165,7 @@ function badgesPageNode(lang: Lang, canonical: string, title: string, descriptio
 
 /* -------------------------------------------------------------- Page copy */
 
-type PageMeta = {
-  title: string
-  description: string
-  keywords: string
-  robots: string
-  graph?: JsonLdNode[]
-}
-
-function notFoundMeta(): PageMeta {
+function notFoundMeta() {
   const enHome = SEO_TEXT.en.home
   return {
     title: `Page not found — ${SITE.name}`,
@@ -237,7 +175,7 @@ function notFoundMeta(): PageMeta {
   }
 }
 
-function resolvePage(basePath: string, lang: Lang, canonical: string): PageMeta {
+function resolvePage(basePath, lang, canonical) {
   if (basePath === '/') {
     const homeCopy = SEO_TEXT[lang].home
     return {
@@ -268,15 +206,7 @@ function resolvePage(basePath: string, lang: Lang, canonical: string): PageMeta 
 
 /* ---------------------------------------------------------------- Assembly */
 
-export function buildSeo({
-  lang,
-  basePath,
-  override = {},
-}: {
-  lang: Lang
-  basePath: string
-  override?: SeoOverride
-}): Seo {
+export function buildSeo({ lang, basePath, override = {} }) {
   const clean = normalizePath(basePath)
   const locale = localeOf(lang)
   const localized = isLocalizedPath(clean)
@@ -287,7 +217,7 @@ export function buildSeo({
   const indexable = !robots.includes('noindex')
   const title = override.title ?? page.title
   const description = override.description ?? page.description
-  const alternates: SeoAlternate[] = localized
+  const alternates = localized
     ? [
         ...LANGS.map((l) => ({ hreflang: l.hreflang, href: absoluteUrl(localizedPath(clean, l.code)) })),
         { hreflang: 'x-default', href: absoluteUrl(localizedPath(clean, 'en')) },

@@ -3,7 +3,7 @@
   descriptions) lives in PORTFOLIO_TEXT, extracted from jctansg.github.io's
   i18n dictionary; everything else on the landing page is translated here.
 
-  Frameworkless: pure dictionary + a tiny language controller. No React context.
+  Frameworkless: pure dictionary + a tiny language controller.
 */
 import { PORTFOLIO_TEXT } from '../data/portfolio'
 import {
@@ -13,17 +13,16 @@ import {
   normalizePath,
   parseLocalizedPathname,
   isLocalizedPath,
-  type Lang,
 } from './locales'
 
-export { LANGS, type Lang }
+export { LANGS }
 
 /*
   Interface chrome in every language. Portfolio card copy (titles, tags and
   descriptions) lives in PORTFOLIO_TEXT, extracted from jctansg.github.io's
   i18n dictionary; everything else on the landing page is translated here.
 */
-const UI: Record<Lang, Record<string, string>> = {
+const UI = {
   en: {
     skip: 'Skip to content',
     'nav.label': 'Primary',
@@ -686,7 +685,7 @@ const UI: Record<Lang, Record<string, string>> = {
   },
 }
 
-export function translate(lang: Lang, key: string, vars?: Record<string, string | number>): string {
+export function translate(lang, key, vars) {
   let s = UI[lang]?.[key] ?? PORTFOLIO_TEXT[lang]?.[key] ?? UI.en[key] ?? PORTFOLIO_TEXT.en[key] ?? key
   if (vars) {
     for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v))
@@ -696,21 +695,20 @@ export function translate(lang: Lang, key: string, vars?: Record<string, string 
 
 /* --- Frameworkless language controller ---------------------------------- */
 const STORAGE_KEY = 'wild-margins:lang'
-const isLang = (v: string | null): v is Lang => !!v && LANGS.some((l) => l.code === v)
+const isLang = (v) => !!v && LANGS.some((l) => l.code === v)
 
-type LangListener = (lang: Lang) => void
-const listeners = new Set<LangListener>()
+const listeners = new Set()
 
-export const getLang = (): Lang => currentLang
-export const subscribeLang = (fn: LangListener): (() => void) => {
+export const getLang = () => currentLang
+export const subscribeLang = (fn) => {
   listeners.add(fn)
   return () => listeners.delete(fn)
 }
 
-let currentLang: Lang = 'en'
+let currentLang = 'en'
 
 /** Initialise from the page's language + the visitor's saved choice. */
-export function initLang(initial: Lang): Lang {
+export function initLang(initial) {
   currentLang = initial
   if (typeof window === 'undefined') return currentLang
   const { basePath } = parseLocalizedPathname(window.location.pathname)
@@ -727,7 +725,7 @@ export function initLang(initial: Lang): Lang {
   return currentLang
 }
 
-function applyDocumentLang(lang: Lang) {
+function applyDocumentLang(lang) {
   if (typeof document === 'undefined') return
   const meta = localeOf(lang)
   document.documentElement.lang = meta.htmlLang
@@ -735,7 +733,7 @@ function applyDocumentLang(lang: Lang) {
 }
 
 /** Switch language. Localized pages navigate; English-only pages update in place. */
-export function setLang(next: Lang) {
+export function setLang(next) {
   if (next === currentLang) return
   try {
     localStorage.setItem(STORAGE_KEY, next)
@@ -754,15 +752,15 @@ export function setLang(next: Lang) {
   listeners.forEach((fn) => fn(next))
 }
 
-export const t = (key: string, vars?: Record<string, string | number>) => translate(currentLang, key, vars)
-export const href = (path: string) => localizedPath(path, currentLang)
+export const t = (key, vars) => translate(currentLang, key, vars)
+export const href = (path) => localizedPath(path, currentLang)
 
 /** Re-render every element that carries a translation hook. */
 export function applyTranslations() {
   if (typeof document === 'undefined') return
-  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
-    const key = el.dataset.i18n as string
-    let vars: Record<string, string | number> | undefined
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n
+    let vars
     try {
       vars = el.dataset.i18nVars ? JSON.parse(el.dataset.i18nVars) : undefined
     } catch {
@@ -770,10 +768,10 @@ export function applyTranslations() {
     }
     el.textContent = translate(currentLang, key, vars)
   })
-  document.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach((el) => {
-    el.setAttribute('aria-label', translate(currentLang, el.dataset.i18nAria as string))
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', translate(currentLang, el.dataset.i18nAria))
   })
-  document.querySelectorAll<HTMLAnchorElement>('[data-i18n-href]').forEach((el) => {
-    el.setAttribute('href', localizedPath(el.dataset.i18nHref as string, currentLang))
+  document.querySelectorAll('[data-i18n-href]').forEach((el) => {
+    el.setAttribute('href', localizedPath(el.dataset.i18nHref, currentLang))
   })
 }

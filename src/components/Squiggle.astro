@@ -1,6 +1,5 @@
 ---
 import { cx } from '../lib/cx'
-interface Props { class?: string }
 const { class: className } = Astro.props
 ---
 <svg viewBox="0 0 100 8" preserveAspectRatio="none" class={cx('pointer-events-none', className)} aria-hidden fill="none">
