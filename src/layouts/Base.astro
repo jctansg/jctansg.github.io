@@ -47,6 +47,8 @@ const jsonLd = seo.jsonLd ? JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c') 
     <meta name="twitter:image" content={seo.image.url} />
     <meta name="twitter:image:alt" content={seo.image.alt} />
 
+    <meta name="google-site-verification" content="9ELWhLx8mMS7Ta7oKsFvww0HfHUhy2XOunK4Q5UGC-c" />
+
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
